@@ -74,8 +74,12 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="flex min-w-0 items-center gap-2"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-500 bg-gradient-to-br from-amber-500 to-red-800 text-sm font-extrabold text-white shadow-sm sm:h-10 sm:w-10 sm:text-lg">
-              ॐ
+            <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-amber-500 bg-black shadow-sm sm:h-11 sm:w-11">
+              <img
+                src="/images/logo.jpg"
+                alt={brandName}
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="min-w-0 leading-tight">
               <div className="truncate text-xs font-extrabold text-[#5A0707] sm:text-lg">

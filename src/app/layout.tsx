@@ -32,6 +32,11 @@ export const metadata: Metadata = {
     "उज्जैन में वैदिक पूजा",
     "काल सर्प दोष निवारण पूजा उज्जैन",
   ],
+  icons: {
+    icon: "/images/logo.jpg",
+    shortcut: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
+  },
 };
 
 export default function RootLayout({
@@ -43,6 +48,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "Pandit Yash Bairagi Ji - Vedic Rituals & Puja Services",
+    image: "/images/logo.jpg",
     telephone: "+91-7489913348",
     email: "shyambaba11104@gmail.com",
     address: {
