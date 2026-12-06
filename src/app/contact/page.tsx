@@ -1,0 +1,323 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Phone,
+  MessageCircle,
+  Mail,
+  MapPin,
+  CheckCircle2,
+  Send,
+} from "lucide-react";
+import { useLanguage } from "@/components/LanguageContext";
+import {
+  CONTACT_EMAIL,
+  DISPLAY_PHONE,
+  PUJA_SERVICES,
+  YOUTUBE_URL,
+  INSTAGRAM_URL,
+  getWhatsAppUrl,
+} from "@/data/siteData";
+
+function YoutubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 shrink-0" aria-hidden="true">
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 shrink-0" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export default function ContactPage() {
+  const { lang, t } = useLanguage();
+  const isEn = lang === "en";
+
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [puja, setPuja] = useState(PUJA_SERVICES[0].hiTitle);
+  const [date, setDate] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleBookingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = isEn
+      ? `Namaste Pandit Yash Bairagi Ji,\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nPuja: ${puja}\nDate: ${date}\nDetails: ${message}`
+      : `नमस्ते पंडित यश बैरागी जी,\nनाम: ${name}\nमोबाइल: ${phone}\nईमेल: ${email}\nपूजा: ${puja}\nतिथि: ${date}\nविवरण: ${message}`;
+    window.open(getWhatsAppUrl(text), "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-6xl min-w-0 space-y-7 overflow-x-hidden px-3 pt-4 sm:px-4">
+      {/* Clear & Sharp Top Banner */}
+      <section
+        className="relative w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#DFB978] bg-[#4A0606] bg-cover bg-center p-6 text-center text-white shadow-lg sm:p-9"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(25,4,4,0.22) 0%, rgba(25,4,4,0.46) 50%, rgba(25,4,4,0.22) 100%), url('/images/hero-temple.jpg')",
+        }}
+      >
+        <div className="relative z-10 mx-auto max-w-2xl min-w-0 space-y-1.5">
+          <div className="flex items-center justify-center gap-2 text-amber-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
+            <span className="h-[1px] w-10 bg-amber-300/90 sm:w-12" />
+            <span className="text-lg font-bold">ॐ</span>
+            <span className="h-[1px] w-10 bg-amber-300/90 sm:w-12" />
+          </div>
+
+          <h1 className="break-words text-3xl font-extrabold tracking-wide text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.9)] sm:text-5xl">
+            {t.contactPageTitle}
+          </h1>
+
+          <p className="break-words text-sm font-bold text-amber-200 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] sm:text-base">
+            {t.contactPageSub}
+          </p>
+
+          <div className="pt-1">
+            <span className="inline-block max-w-full break-words rounded-md border border-amber-300/85 bg-gradient-to-r from-[#8A1212]/95 via-[#680909]/95 to-[#8A1212]/95 px-4 py-1 text-xs font-extrabold text-[#FFE7A3] shadow-md sm:px-5 sm:text-sm">
+              {t.contactBlessing}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Contact Details + Booking Form Split */}
+      <section className="grid min-w-0 gap-6 md:grid-cols-12">
+        {/* Left Contact Card */}
+        <div className="flex min-w-0 flex-col justify-between space-y-4 rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm md:col-span-6">
+          <div className="space-y-4">
+            <div className="border-b border-[#E5C285] pb-2.5 text-center">
+              <h2 className="break-words text-lg font-extrabold text-[#5E0A0A] sm:text-xl">
+                ✦ {t.contactCardTitle} ✦
+              </h2>
+              <p className="mt-1 break-words text-xs text-stone-700">
+                {t.contactCardDesc}
+              </p>
+            </div>
+
+            <div className="space-y-3 text-xs sm:text-sm">
+              <a
+                href={`tel:+91${DISPLAY_PHONE}`}
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-[#E5C285] bg-white/90 p-3 shadow-sm transition hover:border-[#7D1010] hover:bg-amber-50"
+              >
+                <Phone className="h-5 w-5 shrink-0 text-[#7A0C0C]" />
+                <div className="min-w-0">
+                  <div className="break-words font-extrabold text-[#5A0707]">
+                    +91 {DISPLAY_PHONE}
+                  </div>
+                  <div className="text-[11px] font-medium text-stone-600">
+                    {t.callNow}
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href={getWhatsAppUrl(t.defaultWaMsg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-emerald-300 bg-white/90 p-3 shadow-sm transition hover:border-emerald-600 hover:bg-emerald-50"
+              >
+                <MessageCircle className="h-5 w-5 shrink-0 text-emerald-600" />
+                <div className="min-w-0">
+                  <div className="break-words font-extrabold text-emerald-900">
+                    +91 {DISPLAY_PHONE}
+                  </div>
+                  <div className="text-[11px] font-medium text-emerald-700">
+                    {t.whatsappEnquiry}
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-[#E5C285] bg-white/90 p-3 shadow-sm transition hover:border-[#7D1010] hover:bg-amber-50"
+              >
+                <Mail className="h-5 w-5 shrink-0 text-[#7A0C0C]" />
+                <div className="min-w-0">
+                  <div className="break-all font-bold text-[#5A0707]">
+                    {CONTACT_EMAIL}
+                  </div>
+                  <div className="text-[11px] font-medium text-stone-600">
+                    24×7 Support
+                  </div>
+                </div>
+              </a>
+
+              <div className="flex min-w-0 items-center gap-3 rounded-xl border border-[#E5C285] bg-white/90 p-3 shadow-sm">
+                <MapPin className="h-5 w-5 shrink-0 text-[#7A0C0C]" />
+                <div className="min-w-0 font-bold text-[#5A0707]">
+                  {t.topCity}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            <div className="rounded-lg border border-[#D4A456] bg-[#FFF5DF] px-3 py-2 text-center text-xs font-extrabold text-[#6E0B0B]">
+              {t.aboutQuote}
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-red-700 px-4 py-2 text-xs font-bold text-white shadow hover:bg-red-600"
+              >
+                <YoutubeIcon />
+                <span>YouTube</span>
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-pink-700 px-4 py-2 text-xs font-bold text-white shadow hover:bg-pink-600"
+              >
+                <InstagramIcon />
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Booking Form Card */}
+        <div className="min-w-0 rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm md:col-span-6">
+          <div className="mb-3 border-b border-[#E5C285] pb-2.5 text-center">
+            <h2 className="break-words text-lg font-extrabold text-[#5E0A0A] sm:text-xl">
+              ✦ {t.formCardTitle} ✦
+            </h2>
+            <p className="mt-1 break-words text-xs text-stone-700">
+              {t.formCardDesc}
+            </p>
+          </div>
+
+          <form onSubmit={handleBookingSubmit} className="space-y-3">
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={t.namePh}
+              className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+            />
+            <input
+              type="tel"
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder={t.phonePh}
+              className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+            />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={t.emailPh}
+              className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+            />
+
+            <div>
+              <label className="mb-1 block text-[11px] font-bold text-[#5A0707]">
+                {t.pujaLabel}
+              </label>
+              <select
+                value={puja}
+                onChange={(e) => setPuja(e.target.value)}
+                className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+              >
+                {PUJA_SERVICES.map((item) => (
+                  <option key={item.id} value={isEn ? item.enTitle : item.hiTitle}>
+                    {isEn ? item.enTitle : item.hiTitle}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-[11px] font-bold text-[#5A0707]">
+                {t.dateLabel}
+              </label>
+              <input
+                type="date"
+                required
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+              />
+            </div>
+
+            <textarea
+              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder={t.msgPh}
+              className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+            />
+
+            <button
+              type="submit"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[#8A1212] to-[#5C0808] py-2.5 text-xs font-extrabold text-white shadow transition hover:opacity-95 sm:text-sm"
+            >
+              <Send className="h-4 w-4 shrink-0 text-amber-300" />
+              <span>{t.sendBooking}</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Ujjain Map + Why Choose Us */}
+      <section className="grid min-w-0 gap-6 md:grid-cols-12">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-4 shadow-sm md:col-span-6">
+          <h3 className="mb-2.5 break-words text-sm font-extrabold text-[#5E0A0A] sm:text-base">
+            ✦ {t.addressTitle} ✦
+          </h3>
+          <div className="h-56 w-full overflow-hidden rounded-xl border border-[#D9B16E] bg-white">
+            <iframe
+              src="https://www.google.com/maps?q=Mahakaleshwar+Jyotirlinga+Ujjain+Madhya+Pradesh&output=embed"
+              title="Ujjain Location Map"
+              loading="lazy"
+              className="h-full w-full"
+            />
+          </div>
+        </div>
+
+        <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm md:col-span-6">
+          <div>
+            <h3 className="mb-3 break-words text-base font-extrabold text-[#5E0A0A] sm:text-lg">
+              ✦ {t.whyChooseHeading} ✦
+            </h3>
+            <ul className="space-y-2.5">
+              {t.whyList.map((pt, idx) => (
+                <li
+                  key={idx}
+                  className="flex min-w-0 items-start gap-2 text-xs font-bold text-[#3D1414] sm:text-sm"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                  <span className="break-words">{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href={getWhatsAppUrl(t.defaultWaMsg)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex w-fit max-w-full items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2 text-xs font-bold text-white shadow transition hover:bg-emerald-500"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span>{t.chatWa}</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
