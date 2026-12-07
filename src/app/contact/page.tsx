@@ -9,6 +9,8 @@ import {
   CheckCircle2,
   Send,
   ChevronDown,
+  User,
+  Sparkles,
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import {
@@ -72,18 +74,19 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [cityState, setCityState] = useState("");
-  const [gotra, setGotra] = useState("");
   const [email, setEmail] = useState("");
-  const [puja, setPuja] = useState(PUJA_SERVICES[0].hiTitle);
+  const [puja, setPuja] = useState("");
+  const [gotra, setGotra] = useState("");
   const [date, setDate] = useState("");
   const [message, setMessage] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const selectedPujaText = puja || (isEn ? "Not selected" : "चयन नहीं किया गया");
     const text = isEn
-      ? `Namaste Pandit Yash Bairagi Ji,\nName: ${name}\nPhone: ${phone}\nCity & State: ${cityState || "Not specified"}\nGotra: ${gotra || "Not specified"}\nEmail: ${email || "Not specified"}\nPuja: ${puja}\nDate: ${date}\nDetails: ${message}`
-      : `नमस्ते पंडित यश बैरागी जी,\nनाम: ${name}\nमोबाइल: ${phone}\nशहर एवं राज्य: ${cityState || "उल्लेख नहीं"}\nगोत्र: ${gotra || "उल्लेख नहीं"}\nईमेल: ${email || "उल्लेख नहीं"}\nपूजा: ${puja}\nतिथि: ${date}\nविवरण: ${message}`;
+      ? `Namaste Pandit Yash Bairagi Ji,\nFull Name: ${name}\nMobile / WhatsApp: ${phone}\nCity & State: ${cityState || "Not specified"}\nEmail: ${email || "Not specified"}\nPuja / Havan: ${selectedPujaText}\nGotra: ${gotra || "Not specified"}\nDate: ${date}\nDetails: ${message}`
+      : `नमस्ते पंडित यश बैरागी जी,\nपूरा नाम: ${name}\nमोबाइल / व्हाट्सएप नंबर: ${phone}\nशहर एवं राज्य: ${cityState || "उल्लेख नहीं"}\nईमेल: ${email || "उल्लेख नहीं"}\nहवन व पूजा: ${selectedPujaText}\nगोत्र: ${gotra || "उल्लेख नहीं"}\nतिथि: ${date}\nविवरण: ${message}`;
     window.open(getWhatsAppUrl(text), "_blank", "noopener,noreferrer");
   };
 
@@ -123,7 +126,7 @@ export default function ContactPage() {
       {/* Main Contact Details + Booking Form Split */}
       <section className="grid min-w-0 gap-6 md:grid-cols-12">
         {/* Left Contact Card */}
-        <div className="flex min-w-0 flex-col justify-between space-y-4 rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm md:col-span-6">
+        <div className="flex min-w-0 flex-col justify-between space-y-4 rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm md:col-span-5">
           <div className="space-y-4">
             <div className="border-b border-[#E5C285] pb-2.5 text-center">
               <h2 className="break-words text-lg font-extrabold text-[#5E0A0A] sm:text-xl">
@@ -220,109 +223,134 @@ export default function ContactPage() {
         </div>
 
         {/* Right Booking Form Card */}
-        <div className="min-w-0 rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm md:col-span-6">
-          <div className="mb-3 border-b border-[#E5C285] pb-2.5 text-center">
-            <h2 className="break-words text-lg font-extrabold text-[#5E0A0A] sm:text-xl">
-              ✦ {t.formCardTitle} ✦
-            </h2>
-            <p className="mt-1 break-words text-xs text-stone-700">
-              {t.formCardDesc}
-            </p>
-          </div>
+        <div className="min-w-0 rounded-2xl border-2 border-[#E5B869] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm md:col-span-7 sm:p-6">
+          <form onSubmit={handleBookingSubmit} className="space-y-4">
+            {/* 2. Personal Details */}
+            <div className="space-y-3">
+              <h2 className="flex items-center gap-2 text-base font-extrabold text-[#3D2B1F] sm:text-lg">
+                <User className="h-4 w-4 text-[#8A1212]" />
+                <span>
+                  {isEn ? "2. Your Personal Details" : "2. आपका व्यक्तिगत विवरण"}
+                </span>
+              </h2>
 
-          <form onSubmit={handleBookingSubmit} className="space-y-3">
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t.namePh}
-              className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
-            />
-            <input
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder={t.phonePh}
-              className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
-            />
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#3D2B1F] sm:text-sm">
+                  {isEn ? "Full Name *" : "पूरा नाम (Full Name) *"}
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={isEn ? "e.g. Rahul Sharma" : "उदा. राहुल शर्मा"}
+                  className="w-full max-w-full rounded-xl border border-[#D9B16E] bg-white px-3.5 py-2.5 text-xs text-stone-900 outline-none focus:border-[#8A1212] sm:text-sm"
+                />
+              </div>
 
-            <div>
-              <label className="mb-1 block text-[11px] font-bold text-[#5A0707]">
-                {isEn ? "Your City & State (City, State)" : "आपका शहर एवं राज्य (City, State)"}
-              </label>
-              <input
-                type="text"
-                value={cityState}
-                onChange={(e) => setCityState(e.target.value)}
-                placeholder={isEn ? "e.g. Indore, Madhya Pradesh" : "उदा. इंदौर, मध्य प्रदेश"}
-                className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
-              />
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#3D2B1F] sm:text-sm">
+                  {isEn ? "Mobile / WhatsApp Number *" : "मोबाइल / व्हाट्सएप नंबर *"}
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder={isEn ? "10-digit mobile number" : "10 अंकों का मोबाइल नंबर"}
+                  className="w-full max-w-full rounded-xl border border-[#D9B16E] bg-white px-3.5 py-2.5 text-xs text-stone-900 outline-none focus:border-[#8A1212] sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#3D2B1F] sm:text-sm">
+                  {isEn ? "Your City & State (City, State)" : "आपका शहर एवं राज्य (City, State)"}
+                </label>
+                <input
+                  type="text"
+                  value={cityState}
+                  onChange={(e) => setCityState(e.target.value)}
+                  placeholder={isEn ? "e.g. Indore, Madhya Pradesh" : "उदा. इंदौर, मध्य प्रदेश"}
+                  className="w-full max-w-full rounded-xl border border-[#D9B16E] bg-white px-3.5 py-2.5 text-xs text-stone-900 outline-none focus:border-[#8A1212] sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#3D2B1F] sm:text-sm">
+                  {t.emailPh}
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={t.emailPh}
+                  className="w-full max-w-full rounded-xl border border-[#D9B16E] bg-white px-3.5 py-2.5 text-xs text-stone-900 outline-none focus:border-[#8A1212] sm:text-sm"
+                />
+              </div>
             </div>
 
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t.emailPh}
-              className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
-            />
+            {/* 3. Havan & Puja Selection + Gotra */}
+            <div className="space-y-3 border-t border-[#E5C285] pt-3">
+              <h3 className="flex items-center gap-2 text-base font-extrabold text-[#3D2B1F] sm:text-lg">
+                <Sparkles className="h-4 w-4 text-[#8A1212]" />
+                <span>
+                  {isEn ? "3. Select Havan & Puja" : "3. हवन व पूजा का चयन करें"}
+                </span>
+              </h3>
 
-            <div>
-              <label className="mb-1 block text-[11px] font-bold text-[#5A0707]">
-                {t.pujaLabel}
-              </label>
               <select
                 value={puja}
                 onChange={(e) => setPuja(e.target.value)}
-                className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+                className="w-full max-w-full rounded-xl border-2 border-[#8A1212] bg-white px-3.5 py-2.5 text-xs font-semibold text-stone-900 outline-none focus:border-[#5A0707] sm:text-sm"
               >
+                <option value="">
+                  {isEn ? "-- Please Select Havan / Puja --" : "-- कृपया हवन / पूजा का चयन करें --"}
+                </option>
                 {PUJA_SERVICES.map((item) => (
                   <option key={item.id} value={isEn ? item.enTitle : item.hiTitle}>
                     {isEn ? item.enTitle : item.hiTitle}
                   </option>
                 ))}
               </select>
-            </div>
 
-            <div>
-              <label className="mb-1 block text-[11px] font-bold text-[#5A0707]">
-                {isEn ? "Gotra (If Known)" : "गोत्र (यदि ज्ञात हो)"}
-              </label>
-              <input
-                type="text"
-                value={gotra}
-                onChange={(e) => setGotra(e.target.value)}
-                placeholder={isEn ? "e.g. Bhardwaj, Kashyap" : "उदा. भारद्वाज, कश्यप"}
-                className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#3D2B1F] sm:text-sm">
+                  {isEn ? "Gotra (If Known)" : "गोत्र (यदि ज्ञात हो)"}
+                </label>
+                <input
+                  type="text"
+                  value={gotra}
+                  onChange={(e) => setGotra(e.target.value)}
+                  placeholder={isEn ? "e.g. Bhardwaj, Kashyap" : "उदा. भारद्वाज, कश्यप"}
+                  className="w-full max-w-full rounded-xl border border-[#D9B16E] bg-white px-3.5 py-2.5 text-xs text-stone-900 outline-none focus:border-[#8A1212] sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#3D2B1F] sm:text-sm">
+                  {t.dateLabel}
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full max-w-full rounded-xl border border-[#D9B16E] bg-white px-3.5 py-2.5 text-xs text-stone-900 outline-none focus:border-[#8A1212] sm:text-sm"
+                />
+              </div>
+
+              <textarea
+                rows={3}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder={t.msgPh}
+                className="w-full max-w-full rounded-xl border border-[#D9B16E] bg-white px-3.5 py-2.5 text-xs text-stone-900 outline-none focus:border-[#8A1212] sm:text-sm"
               />
             </div>
-
-            <div>
-              <label className="mb-1 block text-[11px] font-bold text-[#5A0707]">
-                {t.dateLabel}
-              </label>
-              <input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
-              />
-            </div>
-
-            <textarea
-              rows={3}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={t.msgPh}
-              className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
-            />
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[#8A1212] to-[#5C0808] py-2.5 text-xs font-extrabold text-white shadow transition hover:opacity-95 sm:text-sm"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#8A1212] to-[#5C0808] py-3 text-xs font-extrabold text-white shadow transition hover:opacity-95 sm:text-sm"
             >
               <Send className="h-4 w-4 shrink-0 text-amber-300" />
               <span>{t.sendBooking}</span>

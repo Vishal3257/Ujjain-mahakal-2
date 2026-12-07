@@ -174,7 +174,7 @@ export const PUJA_SERVICES: PujaServiceItem[] = [
 ];
 
 export const GLIMPSES_STRIP = [
-  { id: "g1", src: "/images/puja-rudrabhishek.jpg", hi: "रुद्राभिषेक पूजा", en: "Rudrabhishek" },
+  { id: "g1", src: "/images/gallery-extra-5.jpg", hi: "उज्जैन अनुष्ठान दर्शन", en: "Ujjain Ritual Glimpse" },
   { id: "g2", src: "/images/puja-havan.jpg", hi: "हवन-होम यज्ञ", en: "Havan Yagya" },
   { id: "g3", src: "/images/puja-pitra.jpg", hi: "पारिवारिक अनुष्ठान", en: "Family Ritual" },
   { id: "g4", src: "/images/puja-mangal-bhat.jpg", hi: "विशेष पूजा विधि", en: "Special Puja" },

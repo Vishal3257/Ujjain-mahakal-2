@@ -115,6 +115,51 @@ function OmSectionHeading({ title }: { title: string }) {
   );
 }
 
+function RevolvingShivRing() {
+  return (
+    <svg
+      viewBox="0 0 220 220"
+      aria-hidden="true"
+      className="h-full w-full animate-spin"
+      style={{ animationDuration: "18s" }}
+    >
+      <defs>
+        <path
+          id="shivMantraCircle"
+          d="M 110, 110 m -92, 0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0"
+        />
+      </defs>
+      <circle
+        cx="110"
+        cy="110"
+        r="105"
+        fill="none"
+        stroke="#D97706"
+        strokeWidth="2"
+        strokeDasharray="6 5"
+      />
+      <circle
+        cx="110"
+        cy="110"
+        r="78"
+        fill="none"
+        stroke="#B45309"
+        strokeWidth="2.5"
+      />
+      <text
+        fill="#7D1010"
+        fontSize="12.5"
+        fontWeight="800"
+        letterSpacing="3.2"
+      >
+        <textPath href="#shivMantraCircle" startOffset="2%">
+          ✦ ॐ नमः शिवाय ✦ ॐ नमः शिवाय ✦
+        </textPath>
+      </text>
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
@@ -229,7 +274,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Our Puja & Services Grid (Full-bleed cover photos + Single Puja Detail Modal) */}
+      {/* 2. Our Puja & Services Grid */}
       <section className="min-w-0">
         <OmSectionHeading title={t.servicesHeading} />
 
@@ -359,22 +404,16 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* 3. About Pandit (Centered with Rotating Om Ring) + Why Choose Us Split */}
+      {/* 3. About Pandit (Centered with Rotating Om Namah Shivaya Ring) + Why Choose Us Split */}
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#E2BE82] bg-gradient-to-b from-[#FFFBF2] to-[#F8E9CE] p-4 shadow-sm sm:p-6">
         <div className="grid min-w-0 items-center gap-6 md:grid-cols-12">
           <div className="flex min-w-0 flex-col items-center gap-4 text-center sm:flex-row sm:text-left md:col-span-7">
-            {/* Centered Circular Photo with Rotating Golden Ring & Om Emblem */}
-            <div className="relative mx-auto flex h-44 w-44 shrink-0 items-center justify-center sm:mx-0 sm:h-48 sm:w-48">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 animate-spin rounded-full border-[3px] border-dashed border-[#D97706]"
-                style={{ animationDuration: "18s" }}
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-1.5 rounded-full border-2 border-[#C88A2E]/80 shadow-inner"
-              />
-              <div className="relative z-10 h-36 w-36 overflow-hidden rounded-full border-2 border-[#FFF6E5] bg-amber-100 shadow-md sm:h-40 sm:w-40">
+            {/* Centered Circular Photo with Rotating Om Namah Shivaya Ring */}
+            <div className="relative mx-auto flex h-48 w-48 shrink-0 items-center justify-center sm:mx-0 sm:h-52 sm:w-52">
+              <div className="absolute inset-0">
+                <RevolvingShivRing />
+              </div>
+              <div className="relative z-10 h-36 w-36 overflow-hidden rounded-full border-2 border-[#FFF6E5] bg-amber-100 shadow-md sm:h-38 sm:w-38">
                 <img
                   src="/images/pandit-about.jpg"
                   alt={t.heroPanditName}
@@ -385,12 +424,6 @@ export default function HomePage() {
                   className="h-full w-full object-cover object-top"
                 />
               </div>
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-1 z-20 flex h-8 w-8 animate-pulse items-center justify-center rounded-full border border-amber-300 bg-gradient-to-br from-[#8A1212] to-[#5C0808] text-sm font-extrabold text-[#FFE7A3] shadow"
-              >
-                ॐ
-              </span>
             </div>
 
             <div className="min-w-0 space-y-2.5">
@@ -430,7 +463,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Interactive Sacred Glimpses Slider + Strip (Full-bleed + Click Full View) */}
+      {/* 4. Interactive Sacred Glimpses Slider + Strip */}
       <section className="min-w-0 space-y-3">
         <OmSectionHeading title={t.glimpsesHeading} />
 
@@ -455,7 +488,7 @@ export default function HomePage() {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/images/hero-temple.jpg";
                 }}
-                className="block h-full w-full cursor-pointer object-cover object-top transition-all duration-500 ease-out"
+                className="block h-full w-full cursor-pointer object-cover object-center transition-all duration-500 ease-out"
               />
 
               <button
@@ -574,7 +607,7 @@ export default function HomePage() {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = "/images/hero-temple.jpg";
                   }}
-                  className="block h-full w-full max-w-full object-cover object-top"
+                  className="block h-full w-full max-w-full object-cover object-center"
                 />
               </div>
             </button>
@@ -632,7 +665,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Full View Photo Modal (Click on any photo to view full size) */}
+      {/* Full View Photo Modal */}
       {fullViewPhoto && (
         <div
           onClick={() => setFullViewPhoto(null)}
