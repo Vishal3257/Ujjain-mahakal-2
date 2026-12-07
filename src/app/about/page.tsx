@@ -43,11 +43,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Bio Card with Gol Photo (Full Photo Visible, No Crop) */}
+      {/* Bio Card with Aaytakar (Rectangular) Photo */}
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm sm:p-7">
         <div className="grid min-w-0 items-center gap-6 md:grid-cols-12">
           <div className="flex flex-col items-center justify-center md:col-span-4">
-            <div className="flex h-44 w-44 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-[#C88A2E] bg-[#FFF6E5] p-1.5 shadow-md sm:h-52 sm:w-52">
+            <div className="h-60 w-48 shrink-0 overflow-hidden rounded-xl border-2 border-[#C88A2E] bg-amber-100 shadow-md sm:h-64 sm:w-52">
               <img
                 src="/images/pandit-about.jpg"
                 alt={t.heroPanditName}
@@ -55,7 +55,7 @@ export default function AboutPage() {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/images/hero-temple.jpg";
                 }}
-                className="h-full w-full rounded-full object-contain object-center"
+                className="h-full w-full object-cover object-top"
               />
             </div>
           </div>

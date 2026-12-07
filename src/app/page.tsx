@@ -118,42 +118,43 @@ function OmSectionHeading({ title }: { title: string }) {
 function RevolvingShivRing() {
   return (
     <svg
-      viewBox="0 0 220 220"
+      viewBox="0 0 260 260"
       aria-hidden="true"
       className="h-full w-full animate-spin"
-      style={{ animationDuration: "18s" }}
+      style={{ animationDuration: "20s" }}
     >
       <defs>
         <path
-          id="shivMantraCircle"
-          d="M 110, 110 m -92, 0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0"
+          id="shivMantraFullCircle"
+          d="M 130, 130 m -108, 0 a 108,108 0 1,1 216,0 a 108,108 0 1,1 -216,0"
         />
       </defs>
       <circle
-        cx="110"
-        cy="110"
-        r="105"
+        cx="130"
+        cy="130"
+        r="124"
         fill="none"
         stroke="#D97706"
-        strokeWidth="2"
-        strokeDasharray="6 5"
+        strokeWidth="2.2"
+        strokeDasharray="7 5"
       />
       <circle
-        cx="110"
-        cy="110"
-        r="78"
+        cx="130"
+        cy="130"
+        r="92"
         fill="none"
         stroke="#B45309"
         strokeWidth="2.5"
       />
       <text
         fill="#7D1010"
-        fontSize="12.5"
+        fontSize="14.5"
         fontWeight="800"
-        letterSpacing="3.2"
+        textLength="665"
+        lengthAdjust="spacing"
       >
-        <textPath href="#shivMantraCircle" startOffset="2%">
-          ✦ ॐ नमः शिवाय ✦ ॐ नमः शिवाय ✦
+        <textPath href="#shivMantraFullCircle" startOffset="0%">
+          ॐ नमः शिवाय ✦ ॐ नमः शिवाय ✦
         </textPath>
       </text>
     </svg>
@@ -404,16 +405,16 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* 3. About Pandit (Centered with Rotating Om Namah Shivaya Ring) + Why Choose Us Split */}
+      {/* 3. About Pandit (Larger Centered Photo + Full-Circle 2x Om Namah Shivaya Ring) + Why Choose Us Split */}
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#E2BE82] bg-gradient-to-b from-[#FFFBF2] to-[#F8E9CE] p-4 shadow-sm sm:p-6">
         <div className="grid min-w-0 items-center gap-6 md:grid-cols-12">
           <div className="flex min-w-0 flex-col items-center gap-4 text-center sm:flex-row sm:text-left md:col-span-7">
-            {/* Centered Circular Photo with Rotating Om Namah Shivaya Ring */}
-            <div className="relative mx-auto flex h-48 w-48 shrink-0 items-center justify-center sm:mx-0 sm:h-52 sm:w-52">
+            {/* Larger Circular Photo with Full-Circle 2x Revolving Om Namah Shivaya Ring */}
+            <div className="relative mx-auto flex h-56 w-56 shrink-0 items-center justify-center sm:mx-0 sm:h-64 sm:w-64">
               <div className="absolute inset-0">
                 <RevolvingShivRing />
               </div>
-              <div className="relative z-10 h-36 w-36 overflow-hidden rounded-full border-2 border-[#FFF6E5] bg-amber-100 shadow-md sm:h-38 sm:w-38">
+              <div className="relative z-10 h-42 w-42 overflow-hidden rounded-full border-2 border-[#FFF6E5] bg-amber-100 shadow-md sm:h-46 sm:w-46">
                 <img
                   src="/images/pandit-about.jpg"
                   alt={t.heroPanditName}
