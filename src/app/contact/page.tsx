@@ -8,6 +8,7 @@ import {
   MapPin,
   CheckCircle2,
   Send,
+  ChevronDown,
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import {
@@ -18,6 +19,33 @@ import {
   INSTAGRAM_URL,
   getWhatsAppUrl,
 } from "@/data/siteData";
+
+const FAQ_ITEMS = [
+  {
+    hiQ: "पूजा की बुकिंग कैसे कन्फर्म होती है?",
+    enQ: "How is a puja booking confirmed?",
+    hiA: "आप कॉल या WhatsApp के माध्यम से पूजा, संभावित तारीख और भक्तों की संख्या बताकर बुकिंग कन्फर्म कर सकते हैं।",
+    enA: "You can confirm your booking via Call or WhatsApp by sharing the puja name, preferred date, and devotee details.",
+  },
+  {
+    hiQ: "क्या पूजा सामग्री की व्यवस्था पंडित जी द्वारा की जाती है?",
+    enQ: "Are puja samagri arrangements handled?",
+    hiA: "हाँ, अनुष्ठान अनुसार आवश्यक वैदिक पूजा सामग्री की पूरी जानकारी और व्यवस्था की मार्गदर्शन सहायता प्रदान की जाती है।",
+    enA: "Yes, complete guidance and arrangements for required Vedic puja samagri are provided as per the ritual.",
+  },
+  {
+    hiQ: "क्या अनुष्ठान के लिए पहले से तिथि (Muhurat) तय करनी होती है?",
+    enQ: "Should I book the date and muhurat in advance?",
+    hiA: "विशेष अनुष्ठानों जैसे मंगल भात, काल सर्प दोष निवारण या रुद्राभिषेक के लिए पहले से तिथि तय करना बेहतर रहता है।",
+    enA: "Booking in advance is recommended for special rituals like Mangal Bhat, Kaal Sarp Dosh Nivaran, or Rudrabhishek.",
+  },
+  {
+    hiQ: "क्या उज्जैन के बाहर से आने वाले भक्तों के लिए मार्गदर्शन मिलता है?",
+    enQ: "Do you guide devotees visiting from outside Ujjain?",
+    hiA: "जी हाँ, उज्जैन आगमन, अनुष्ठान समय और आवश्यक तैयारियों के लिए कॉल या WhatsApp पर पूरी सहायता मिलती है।",
+    enA: "Yes, full assistance regarding arrival timing, ritual schedule, and preparations is available via Call or WhatsApp.",
+  },
+];
 
 function YoutubeIcon() {
   return (
@@ -47,6 +75,7 @@ export default function ContactPage() {
   const [puja, setPuja] = useState(PUJA_SERVICES[0].hiTitle);
   const [date, setDate] = useState("");
   const [message, setMessage] = useState("");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -161,7 +190,7 @@ export default function ContactPage() {
           </div>
 
           <div className="space-y-3 pt-2">
-            <div className="rounded-lg border border-[#D4A456] bg-[#FFF5DF] px-3 py-2 text-center text-xs font-extrabold text-[#6E0B0B]">
+            <div className="whitespace-pre-line rounded-lg border border-[#D4A456] bg-[#FFF5DF] px-3 py-2 text-center text-xs font-extrabold text-[#6E0B0B]">
               {t.aboutQuote}
             </div>
 
@@ -316,6 +345,43 @@ export default function ContactPage() {
             <MessageCircle className="h-4 w-4 shrink-0" />
             <span>{t.chatWa}</span>
           </a>
+        </div>
+      </section>
+
+      {/* Common Questions (FAQ Accordion) */}
+      <section className="w-full max-w-full min-w-0 space-y-3 rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm">
+        <h3 className="text-center text-lg font-extrabold text-[#5E0A0A] sm:text-xl">
+          ✦ {isEn ? "Frequently Asked Questions" : "सामान्य प्रश्न (FAQ)"} ✦
+        </h3>
+
+        <div className="space-y-2">
+          {FAQ_ITEMS.map((item, idx) => {
+            const isOpen = openFaq === idx;
+            return (
+              <div
+                key={idx}
+                className="overflow-hidden rounded-lg border border-[#E5C285] bg-white/95"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(isOpen ? null : idx)}
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-xs font-extrabold text-[#5A0707] transition hover:bg-amber-50 sm:text-sm"
+                >
+                  <span>{isEn ? item.enQ : item.hiQ}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[#8A1212] transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {isOpen && (
+                  <div className="border-t border-amber-200/70 bg-[#FFFDF8] px-4 py-2.5 text-xs leading-relaxed text-[#3D2B1F] sm:text-[13px]">
+                    {isEn ? item.enA : item.hiA}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

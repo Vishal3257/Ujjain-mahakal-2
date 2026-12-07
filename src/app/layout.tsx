@@ -17,10 +17,13 @@ const notoDevanagari = Noto_Sans_Devanagari({
   variable: "--font-hindi",
 });
 
+const siteTitle = "Pandit Yash Bairagi Ji | उज्जैन में वैदिक पूजा एवं विशेष अनुष्ठान";
+const siteDescription =
+  "उज्जैन में पंडित यश बैरागी जी द्वारा मंगल भात पूजा, काल सर्प दोष निवारण पूजा, वास्तु शांतिकरण, रुद्राभिषेक, हवन-होम यज्ञ और महामृत्युंजय जाप की प्रामाणिक वैदिक सेवाएं।";
+
 export const metadata: Metadata = {
-  title: "Pandit Yash Bairagi Ji | उज्जैन में वैदिक पूजा एवं विशेष अनुष्ठान",
-  description:
-    "उज्जैन में पंडित यश बैरागी जी द्वारा मंगल भात पूजा, काल सर्प दोष निवारण पूजा, वास्तु शांतिकरण, रुद्राभिषेक, हवन-होम यज्ञ और महामृत्युंजय जाप की प्रामाणिक वैदिक सेवाएं।",
+  title: siteTitle,
+  description: siteDescription,
   keywords: [
     "Pandit in Ujjain",
     "Pandit Yash Bairagi Ji Ujjain",
@@ -36,6 +39,27 @@ export const metadata: Metadata = {
     icon: "/images/logo.jpg",
     shortcut: "/images/logo.jpg",
     apple: "/images/logo.jpg",
+  },
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: "website",
+    locale: "hi_IN",
+    siteName: "Pandit Yash Bairagi Ji",
+    images: [
+      {
+        url: "/images/hero-temple.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Pandit Yash Bairagi Ji - Vedic Rituals & Puja Services in Ujjain",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/images/hero-temple.jpg"],
   },
 };
 

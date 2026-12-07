@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Phone,
@@ -9,6 +9,8 @@ import {
   Star,
   ChevronLeft,
   ChevronRight,
+  Play,
+  Pause,
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import {
@@ -41,6 +43,9 @@ export default function HomePage() {
   const waLink = getWhatsAppUrl(t.defaultWaMsg);
 
   const [activeSlide, setActiveSlide] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
   const currentGlimpse = GLIMPSES_STRIP[activeSlide] || GLIMPSES_STRIP[0];
 
   const handlePrevSlide = () => {
@@ -53,6 +58,31 @@ export default function HomePage() {
     setActiveSlide((prev) =>
       prev === GLIMPSES_STRIP.length - 1 ? 0 : prev + 1
     );
+  };
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) =>
+        prev === GLIMPSES_STRIP.length - 1 ? 0 : prev + 1
+      );
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [autoPlay]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const diff = touchStartX.current - endX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) handleNextSlide();
+      else handlePrevSlide();
+    }
+    touchStartX.current = null;
   };
 
   return (
@@ -212,8 +242,11 @@ export default function HomePage() {
       <section className="min-w-0 space-y-3">
         <OmSectionHeading title={t.glimpsesHeading} />
 
-        {/* Featured Smooth Slider */}
-        <div className="relative w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#D4A456] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] p-3 shadow-sm sm:p-4">
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#D4A456] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] p-3 shadow-sm sm:p-4"
+        >
           <div className="grid items-center gap-4 md:grid-cols-12">
             <div className="relative h-48 w-full overflow-hidden rounded-lg border border-[#DFB978] bg-amber-100 sm:h-60 md:col-span-7">
               <img
@@ -243,6 +276,25 @@ export default function HomePage() {
                 className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-amber-200 transition hover:bg-black/80"
               >
                 <ChevronRight className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setAutoPlay((prev) => !prev)}
+                aria-label={autoPlay ? "Pause auto slide" : "Play auto slide"}
+                className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-bold text-amber-200 transition hover:bg-black/85"
+              >
+                {autoPlay ? (
+                  <>
+                    <Pause className="h-3 w-3" />
+                    <span>{isEn ? "Pause" : "रोकें"}</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-3 w-3" />
+                    <span>{isEn ? "Auto" : "ऑटो"}</span>
+                  </>
+                )}
               </button>
             </div>
 
@@ -337,18 +389,23 @@ export default function HomePage() {
                   alt={displayName}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/images/pandit-about.jpg";
+                    e.currentTarget.src = "/images/gallery-extra-5.jpg";
                   }}
                   className="h-12 w-12 shrink-0 rounded-full border-2 border-[#C88A2E] bg-amber-100 object-cover object-top shadow-sm"
                 />
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex text-[#D97706]">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="h-3 w-3 shrink-0 fill-[#F59E0B] text-[#D97706]"
-                      />
-                    ))}
+                  <div className="flex items-center justify-between gap-1">
+                    <div className="flex text-[#D97706]">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className="h-3 w-3 shrink-0 fill-[#F59E0B] text-[#D97706]"
+                        />
+                      ))}
+                    </div>
+                    <span className="text-[10px] font-bold text-emerald-700">
+                      ✓ {isEn ? "Verified" : "सत्यापित"}
+                    </span>
                   </div>
                   <div className="break-words text-xs font-extrabold text-[#6E0B0B]">
                     {displayName}

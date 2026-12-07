@@ -7,6 +7,7 @@ import {
   Sparkles,
   ShieldCheck,
   MapPin,
+  BadgeCheck,
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { TESTIMONIALS_LIST, getWhatsAppUrl } from "@/data/siteData";
@@ -92,10 +93,11 @@ export default function TestimonialsPage() {
         </p>
       </div>
 
-      {/* 6 Devotee Cards Grid */}
+      {/* 6 Verified Devotee Cards Grid */}
       <section className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
         {TESTIMONIALS_LIST.map((rev) => {
           const displayName = isEn ? rev.enName : rev.name;
+          const pujaTag = isEn ? rev.enPuja : rev.hiPuja;
           const quote = isEn ? rev.enQuote : rev.hiQuote;
 
           return (
@@ -103,29 +105,48 @@ export default function TestimonialsPage() {
               key={rev.id}
               className="flex w-full max-w-full min-w-0 items-start gap-4 overflow-hidden rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-4 shadow-sm transition hover:border-[#7D1010] hover:shadow-md sm:p-5"
             >
-              <img
-                src={rev.avatar}
-                alt={displayName}
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = "/images/pandit-about.jpg";
-                }}
-                className="h-16 w-16 shrink-0 rounded-full border-2 border-[#C88A2E] bg-amber-100 object-cover object-top shadow-sm sm:h-20 sm:w-20"
-              />
+              <div className="relative shrink-0">
+                <img
+                  src={rev.avatar}
+                  alt={displayName}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/images/gallery-extra-5.jpg";
+                  }}
+                  className="h-16 w-16 rounded-full border-2 border-[#C88A2E] bg-amber-100 object-cover object-top shadow-sm sm:h-20 sm:w-20"
+                />
+                <span
+                  title={isEn ? "Verified Devotee" : "सत्यापित भक्त"}
+                  className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-emerald-600 text-white shadow"
+                >
+                  <BadgeCheck className="h-3.5 w-3.5" />
+                </span>
+              </div>
 
               <div className="min-w-0 flex-1 space-y-1.5">
-                <div className="flex text-[#D97706]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="h-3.5 w-3.5 shrink-0 fill-[#F59E0B] text-[#D97706]"
-                    />
-                  ))}
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex text-[#D97706]">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-3.5 w-3.5 shrink-0 fill-[#F59E0B] text-[#D97706]"
+                      />
+                    ))}
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                    <BadgeCheck className="h-3 w-3 text-emerald-600" />
+                    <span>{isEn ? "Verified Devotee" : "सत्यापित भक्त"}</span>
+                  </span>
                 </div>
 
                 <h3 className="break-words text-sm font-extrabold text-[#5E0A0A] sm:text-base">
                   {displayName}
                 </h3>
+
+                <div className="inline-block rounded bg-amber-100/90 px-2 py-0.5 text-[11px] font-bold text-[#7D1010]">
+                  ✦ {pujaTag}
+                </div>
 
                 <p className="break-words text-xs leading-relaxed text-[#2F1A12] sm:text-[13px]">
                   <span className="mr-1 font-extrabold text-[#B45309]">“</span>
