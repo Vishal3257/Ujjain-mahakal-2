@@ -189,7 +189,7 @@ export default function HomePage() {
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#E2BE82] bg-gradient-to-b from-[#FFFBF2] to-[#F8E9CE] p-4 shadow-sm sm:p-6">
         <div className="grid min-w-0 items-center gap-5 md:grid-cols-12 md:gap-6">
           <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center md:col-span-7">
-            <div className="h-52 w-full shrink-0 overflow-hidden rounded-lg border border-[#D4A456] bg-amber-100 shadow-sm sm:h-48 sm:w-40">
+            <div className="h-56 w-full shrink-0 overflow-hidden rounded-lg border border-[#D4A456] bg-[#FFF6E5] p-1.5 shadow-sm sm:h-52 sm:w-44">
               <img
                 src="/images/pandit-about.jpg"
                 alt={t.heroPanditName}
@@ -197,7 +197,7 @@ export default function HomePage() {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/images/hero-temple.jpg";
                 }}
-                className="block h-full w-full max-w-full object-cover object-top transition duration-500 hover:scale-105"
+                className="block h-full w-full max-w-full rounded object-contain object-center"
               />
             </div>
 
