@@ -207,7 +207,7 @@ export default function ContactPage() {
                 className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-red-700 px-4 py-2 text-xs font-bold text-white shadow hover:bg-red-600"
               >
                 <YoutubeIcon />
-                <span>YouTube</span>
+                <span className="text-white">YouTube</span>
               </a>
               <a
                 href={INSTAGRAM_URL}
@@ -216,7 +216,7 @@ export default function ContactPage() {
                 className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-pink-700 px-4 py-2 text-xs font-bold text-white shadow hover:bg-pink-600"
               >
                 <InstagramIcon />
-                <span>Instagram</span>
+                <span className="text-white">Instagram</span>
               </a>
             </div>
           </div>
@@ -225,7 +225,6 @@ export default function ContactPage() {
         {/* Right Booking Form Card */}
         <div className="min-w-0 rounded-2xl border-2 border-[#E5B869] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm md:col-span-7 sm:p-6">
           <form onSubmit={handleBookingSubmit} className="space-y-4">
-            {/* 2. Personal Details */}
             <div className="space-y-3">
               <h2 className="flex items-center gap-2 text-base font-extrabold text-[#3D2B1F] sm:text-lg">
                 <User className="h-4 w-4 text-[#8A1212]" />
@@ -289,7 +288,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* 3. Havan & Puja Selection + Gotra */}
             <div className="space-y-3 border-t border-[#E5C285] pt-3">
               <h3 className="flex items-center gap-2 text-base font-extrabold text-[#3D2B1F] sm:text-lg">
                 <Sparkles className="h-4 w-4 text-[#8A1212]" />
@@ -353,7 +351,7 @@ export default function ContactPage() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#8A1212] to-[#5C0808] py-3 text-xs font-extrabold text-white shadow transition hover:opacity-95 sm:text-sm"
             >
               <Send className="h-4 w-4 shrink-0 text-amber-300" />
-              <span>{t.sendBooking}</span>
+              <span className="text-white">{t.sendBooking}</span>
             </button>
           </form>
         </div>
@@ -400,7 +398,7 @@ export default function ContactPage() {
             className="mt-4 inline-flex w-fit max-w-full items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2 text-xs font-bold text-white shadow transition hover:bg-emerald-500"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
-            <span>{t.chatWa}</span>
+            <span className="text-white">{t.chatWa}</span>
           </a>
         </div>
       </section>

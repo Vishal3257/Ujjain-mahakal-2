@@ -165,6 +165,7 @@ export default function HomePage() {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
   const featured = PUJA_SERVICES.filter((item) => item.homeFeatured).slice(0, 11);
+  const glimpsesFour = GLIMPSES_STRIP.slice(0, 4);
   const waLink = getWhatsAppUrl(t.defaultWaMsg);
 
   const [activeSlide, setActiveSlide] = useState(0);
@@ -176,20 +177,20 @@ export default function HomePage() {
   } | null>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const currentGlimpse = GLIMPSES_STRIP[activeSlide] || GLIMPSES_STRIP[0];
+  const currentGlimpse = glimpsesFour[activeSlide] || glimpsesFour[0];
   const selectedGuide = selectedPuja
     ? PUJA_PARAGRAPH_GUIDES[selectedPuja.slug]
     : null;
 
   const handlePrevSlide = () => {
     setActiveSlide((prev) =>
-      prev === 0 ? GLIMPSES_STRIP.length - 1 : prev - 1
+      prev === 0 ? glimpsesFour.length - 1 : prev - 1
     );
   };
 
   const handleNextSlide = () => {
     setActiveSlide((prev) =>
-      prev === GLIMPSES_STRIP.length - 1 ? 0 : prev + 1
+      prev === glimpsesFour.length - 1 ? 0 : prev + 1
     );
   };
 
@@ -197,11 +198,11 @@ export default function HomePage() {
     if (!autoPlay) return;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) =>
-        prev === GLIMPSES_STRIP.length - 1 ? 0 : prev + 1
+        prev === glimpsesFour.length - 1 ? 0 : prev + 1
       );
     }, 3500);
     return () => window.clearInterval(timer);
-  }, [autoPlay]);
+  }, [autoPlay, glimpsesFour.length]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -259,7 +260,7 @@ export default function HomePage() {
               className="inline-flex max-w-full items-center gap-2 rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-2 text-xs font-bold text-white shadow transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 sm:text-sm"
             >
               <Phone className="h-3.5 w-3.5 shrink-0 text-amber-200" />
-              <span>{t.callNow}</span>
+              <span className="text-white">{t.callNow}</span>
             </a>
 
             <a
@@ -275,7 +276,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Our Puja & Services Grid */}
+      {/* 2. Our Puja & Services Grid (Uniform Card Frame + Single Puja Detail Modal) */}
       <section className="min-w-0">
         <OmSectionHeading title={t.servicesHeading} />
 
@@ -290,7 +291,7 @@ export default function HomePage() {
                 onClick={() => setSelectedPuja(puja)}
                 className="group flex w-full max-w-full min-w-0 flex-col overflow-hidden rounded-lg border border-[#DEB672] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7D1010] hover:shadow-md"
               >
-                <div className="relative h-28 w-full overflow-hidden border-b border-[#E5C285] bg-amber-100 sm:h-32">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E5C285] bg-amber-100">
                   <img
                     src={puja.image}
                     alt={title}
@@ -323,7 +324,7 @@ export default function HomePage() {
             className="w-full max-w-xl overflow-hidden rounded-2xl border-2 border-amber-400 bg-[#FFFBF2] shadow-2xl"
           >
             <div className="flex items-center justify-between bg-[#5A0707] px-4 py-3 text-amber-100">
-              <h3 className="text-sm font-extrabold sm:text-base">
+              <h3 className="text-sm font-extrabold text-white sm:text-base">
                 {isEn ? selectedPuja.enTitle : selectedPuja.hiTitle}
               </h3>
               <button
@@ -344,7 +345,7 @@ export default function HomePage() {
                     title: isEn ? selectedPuja.enTitle : selectedPuja.hiTitle,
                   })
                 }
-                className="group relative h-48 w-full cursor-pointer overflow-hidden rounded-xl border border-[#E5C285] bg-amber-100"
+                className="group relative aspect-[4/3] max-h-56 w-full cursor-pointer overflow-hidden rounded-xl border border-[#E5C285] bg-amber-100"
               >
                 <img
                   src={selectedPuja.image}
@@ -355,7 +356,7 @@ export default function HomePage() {
                   }}
                   className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/75 px-2.5 py-1 text-[11px] font-bold text-amber-200">
+                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/75 px-2.5 py-1 text-[11px] font-bold text-white">
                   <Maximize2 className="h-3.5 w-3.5" />
                   <span>{isEn ? "Full Photo" : "फुल फोटो देखें"}</span>
                 </span>
@@ -397,7 +398,9 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-5 py-2 text-xs font-extrabold text-white shadow transition hover:opacity-95 sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4 text-emerald-300" />
-                  <span>{isEn ? "Proceed to Booking" : "बुकिंग के लिए आगे बढ़ें"}</span>
+                  <span className="text-white">
+                    {isEn ? "Proceed to Booking" : "बुकिंग के लिए आगे बढ़ें"}
+                  </span>
                 </a>
               </div>
             </div>
@@ -409,7 +412,6 @@ export default function HomePage() {
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#E2BE82] bg-gradient-to-b from-[#FFFBF2] to-[#F8E9CE] p-4 shadow-sm sm:p-6">
         <div className="grid min-w-0 items-center gap-6 md:grid-cols-12">
           <div className="flex min-w-0 flex-col items-center gap-4 text-center sm:flex-row sm:text-left md:col-span-7">
-            {/* Larger Circular Photo with Full-Circle 2x Revolving Om Namah Shivaya Ring */}
             <div className="relative mx-auto flex h-56 w-56 shrink-0 items-center justify-center sm:mx-0 sm:h-64 sm:w-64">
               <div className="absolute inset-0">
                 <RevolvingShivRing />
@@ -436,7 +438,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/about"
-                className="inline-block rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-1.5 text-xs font-bold text-[#FFF3D1] shadow transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95"
+                className="inline-block rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-1.5 text-xs font-bold text-white shadow transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95"
               >
                 {t.readMore}
               </Link>
@@ -464,7 +466,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Interactive Sacred Glimpses Slider + Strip */}
+      {/* 4. Interactive Sacred Glimpses Slider + 4 Balanced Thumbnails */}
       <section className="min-w-0 space-y-3">
         <OmSectionHeading title={t.glimpsesHeading} />
 
@@ -474,7 +476,7 @@ export default function HomePage() {
           className="relative w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#D4A456] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] p-3 shadow-sm sm:p-4"
         >
           <div className="grid items-center gap-4 md:grid-cols-12">
-            <div className="relative h-48 w-full overflow-hidden rounded-lg border border-[#DFB978] bg-amber-100 sm:h-60 md:col-span-7">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#DFB978] bg-amber-100 md:col-span-7">
               <img
                 key={currentGlimpse.id}
                 src={currentGlimpse.src}
@@ -489,14 +491,14 @@ export default function HomePage() {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/images/hero-temple.jpg";
                 }}
-                className="block h-full w-full cursor-pointer object-cover object-center transition-all duration-500 ease-out"
+                className="block h-full w-full cursor-pointer object-cover object-top transition-all duration-500 ease-out"
               />
 
               <button
                 type="button"
                 onClick={handlePrevSlide}
                 aria-label="Previous glimpse"
-                className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-amber-200 transition hover:bg-black/80"
+                className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -505,7 +507,7 @@ export default function HomePage() {
                 type="button"
                 onClick={handleNextSlide}
                 aria-label="Next glimpse"
-                className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-amber-200 transition hover:bg-black/80"
+                className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -514,7 +516,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setAutoPlay((prev) => !prev)}
                 aria-label={autoPlay ? "Pause auto slide" : "Play auto slide"}
-                className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-bold text-amber-200 transition hover:bg-black/85"
+                className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-black/85"
               >
                 {autoPlay ? (
                   <>
@@ -532,7 +534,7 @@ export default function HomePage() {
 
             <div className="min-w-0 space-y-3 text-center md:col-span-5 md:text-left">
               <div className="inline-block rounded-full border border-[#D49B38] bg-[#FFF5DF] px-3 py-0.5 text-[11px] font-bold text-[#7D1010]">
-                {activeSlide + 1} / {GLIMPSES_STRIP.length}
+                {activeSlide + 1} / {glimpsesFour.length}
               </div>
 
               <h3 className="break-words text-lg font-extrabold text-[#5E0A0A] sm:text-2xl">
@@ -562,14 +564,16 @@ export default function HomePage() {
 
                 <Link
                   href="/gallery"
-                  className="inline-block rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-1.5 text-xs font-bold text-[#FFE7A3] shadow transition hover:opacity-95"
+                  className="inline-block rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-1.5 text-xs font-bold text-white shadow transition hover:opacity-95"
                 >
-                  {isEn ? "Full Gallery →" : "पूरी गैलरी →"}
+                  <span className="text-white">
+                    {isEn ? "Full Gallery →" : "पूरी गैलरी →"}
+                  </span>
                 </Link>
               </div>
 
               <div className="flex items-center justify-center gap-1.5 pt-1 md:justify-start">
-                {GLIMPSES_STRIP.map((dot, idx) => (
+                {glimpsesFour.map((dot, idx) => (
                   <button
                     key={dot.id}
                     type="button"
@@ -587,9 +591,9 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Thumbnails Strip */}
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-          {GLIMPSES_STRIP.map((item, idx) => (
+        {/* 4 Equal Thumbnails Strip */}
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {glimpsesFour.map((item, idx) => (
             <button
               key={item.id}
               type="button"
@@ -600,7 +604,7 @@ export default function HomePage() {
                   : "border-[#D9B16E] opacity-90 hover:opacity-100"
               }`}
             >
-              <div className="h-24 w-full overflow-hidden bg-amber-100 sm:h-28">
+              <div className="aspect-[4/3] w-full overflow-hidden bg-amber-100">
                 <img
                   src={item.src}
                   alt={isEn ? item.en : item.hi}
@@ -608,7 +612,7 @@ export default function HomePage() {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = "/images/hero-temple.jpg";
                   }}
-                  className="block h-full w-full max-w-full object-cover object-center"
+                  className="block h-full w-full max-w-full object-cover object-top"
                 />
               </div>
             </button>
@@ -677,13 +681,13 @@ export default function HomePage() {
             className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-2 border-amber-400 bg-[#FFFBF2] shadow-2xl"
           >
             <div className="flex items-center justify-between bg-[#5A0707] px-4 py-2.5 text-amber-100">
-              <span className="break-words text-xs font-bold sm:text-sm">
+              <span className="break-words text-xs font-bold text-white sm:text-sm">
                 {fullViewPhoto.title}
               </span>
               <button
                 type="button"
                 onClick={() => setFullViewPhoto(null)}
-                className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-200 hover:bg-amber-500/35"
+                className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-white hover:bg-amber-500/35"
               >
                 <X className="h-4 w-4" />
                 <span>{isEn ? "Close" : "बंद करें"}</span>

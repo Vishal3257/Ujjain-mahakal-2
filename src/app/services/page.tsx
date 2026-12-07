@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Info, X } from "lucide-react";
+import { MessageCircle, Info, X, Maximize2 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import {
   PUJA_SERVICES,
@@ -54,6 +54,10 @@ export default function ServicesPage() {
   const { lang, t } = useLanguage();
   const isEn = lang === "en";
   const [selectedPuja, setSelectedPuja] = useState<PujaServiceItem | null>(null);
+  const [fullViewPhoto, setFullViewPhoto] = useState<{
+    src: string;
+    title: string;
+  } | null>(null);
 
   const guide = selectedPuja ? PUJA_EXTRA_GUIDES[selectedPuja.slug] : null;
 
@@ -71,7 +75,7 @@ export default function ServicesPage() {
           <div className="flex items-center justify-center gap-2 text-amber-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
             <span className="h-[1px] w-10 bg-amber-300/90 sm:w-12" />
             <span className="text-lg font-bold">ॐ</span>
-            <span className="h-[1.5px] w-10 bg-amber-300/90 sm:w-12" />
+            <span className="h-[1px] w-10 bg-amber-300/90 sm:w-12" />
           </div>
 
           <h1 className="break-words text-3xl font-extrabold tracking-wide text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.9)] sm:text-5xl">
@@ -90,7 +94,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* All Puja Services Grid */}
+      {/* All Puja Services Grid with Uniform Frame + Full Photo Lightbox */}
       <section className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PUJA_SERVICES.map((item) => {
           const title = isEn ? item.enTitle : item.hiTitle;
@@ -107,7 +111,10 @@ export default function ServicesPage() {
               className="flex w-full max-w-full min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] shadow-sm transition hover:border-[#7D1010] hover:shadow-md"
             >
               <div>
-                <div className="h-44 w-full overflow-hidden border-b border-[#E5C285] bg-[#FFF6E5] p-1.5">
+                <div
+                  onClick={() => setFullViewPhoto({ src: item.image, title })}
+                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-[#E5C285] bg-amber-100"
+                >
                   <img
                     src={item.image}
                     alt={title}
@@ -115,8 +122,12 @@ export default function ServicesPage() {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = "/images/hero-temple.jpg";
                     }}
-                    className="block h-full w-full max-w-full rounded object-contain object-center"
+                    className="block h-full w-full max-w-full object-cover object-top transition duration-300 group-hover:scale-105"
                   />
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/70 px-2 py-0.5 text-[11px] font-bold text-white">
+                    <Maximize2 className="h-3 w-3" />
+                    <span>{isEn ? "Full" : "फुल"}</span>
+                  </span>
                 </div>
                 <div className="space-y-1.5 p-4 text-center">
                   <h2 className="break-words text-base font-extrabold text-[#5E0A0A] sm:text-lg">
@@ -145,7 +156,7 @@ export default function ServicesPage() {
                   className="inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-1.5 text-xs font-bold text-white shadow transition hover:opacity-95"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-emerald-300" />
-                  <span>{t.bookNow}</span>
+                  <span className="text-white">{t.bookNow}</span>
                 </a>
               </div>
             </div>
@@ -164,13 +175,13 @@ export default function ServicesPage() {
             className="w-full max-w-lg overflow-hidden rounded-2xl border-2 border-amber-400 bg-[#FFFBF2] shadow-2xl"
           >
             <div className="flex items-center justify-between bg-[#5A0707] px-4 py-3 text-amber-100">
-              <h3 className="text-sm font-extrabold sm:text-base">
+              <h3 className="text-sm font-extrabold text-white sm:text-base">
                 {isEn ? selectedPuja.enTitle : selectedPuja.hiTitle}
               </h3>
               <button
                 type="button"
                 onClick={() => setSelectedPuja(null)}
-                className="rounded-md bg-amber-500/20 p-1 text-amber-200 hover:bg-amber-500/35"
+                className="rounded-md bg-amber-500/20 p-1 text-white hover:bg-amber-500/35"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -229,9 +240,47 @@ export default function ServicesPage() {
                   className="inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-1.5 text-xs font-bold text-white shadow"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-emerald-300" />
-                  <span>{t.bookNow}</span>
+                  <span className="text-white">{t.bookNow}</span>
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full View Photo Lightbox */}
+      {fullViewPhoto && (
+        <div
+          onClick={() => setFullViewPhoto(null)}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-3 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-2 border-amber-400 bg-[#FFFBF2] shadow-2xl"
+          >
+            <div className="flex items-center justify-between bg-[#5A0707] px-4 py-2.5 text-white">
+              <span className="break-words text-xs font-bold text-white sm:text-sm">
+                {fullViewPhoto.title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setFullViewPhoto(null)}
+                className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-white hover:bg-amber-500/35"
+              >
+                <X className="h-4 w-4" />
+                <span>{isEn ? "Close" : "बंद करें"}</span>
+              </button>
+            </div>
+            <div className="flex flex-1 items-center justify-center overflow-auto bg-stone-950 p-2 sm:p-4">
+              <img
+                src={fullViewPhoto.src}
+                alt={fullViewPhoto.title}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/images/hero-temple.jpg";
+                }}
+                className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain"
+              />
             </div>
           </div>
         </div>

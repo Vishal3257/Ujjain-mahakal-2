@@ -43,11 +43,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Bio Card with Aaytakar (Rectangular) Photo */}
+      {/* Bio Card with Wide Rectangular Photo (Chaudai > Lambai) */}
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#DFB978] bg-gradient-to-b from-[#FFFDF8] to-[#F9E9CA] p-5 shadow-sm sm:p-7">
         <div className="grid min-w-0 items-center gap-6 md:grid-cols-12">
-          <div className="flex flex-col items-center justify-center md:col-span-4">
-            <div className="h-60 w-48 shrink-0 overflow-hidden rounded-xl border-2 border-[#C88A2E] bg-amber-100 shadow-md sm:h-64 sm:w-52">
+          <div className="flex flex-col items-center justify-center md:col-span-5">
+            <div className="aspect-[4/3] w-full max-w-xs shrink-0 overflow-hidden rounded-xl border-2 border-[#C88A2E] bg-amber-100 shadow-md sm:max-w-sm">
               <img
                 src="/images/pandit-about.jpg"
                 alt={t.heroPanditName}
@@ -60,7 +60,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="min-w-0 space-y-3 md:col-span-8">
+          <div className="min-w-0 space-y-3 md:col-span-7">
             <h2 className="break-words text-xl font-extrabold text-[#5E0A0A] sm:text-2xl">
               {t.aboutBioTitle}
             </h2>
@@ -74,7 +74,7 @@ export default function AboutPage() {
                 className="inline-flex max-w-full items-center gap-2 rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-2 text-xs font-bold text-white shadow transition hover:opacity-95 sm:text-sm"
               >
                 <Phone className="h-4 w-4 shrink-0 text-amber-300" />
-                <span>{t.callNow}</span>
+                <span className="text-white">{t.callNow}</span>
               </a>
 
               <a
@@ -84,7 +84,7 @@ export default function AboutPage() {
                 className="inline-flex max-w-full items-center gap-2 rounded-md bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow transition hover:bg-emerald-500 sm:text-sm"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" />
-                <span>{t.whatsappEnquiry}</span>
+                <span className="text-white">{t.whatsappEnquiry}</span>
               </a>
             </div>
           </div>
@@ -130,9 +130,11 @@ export default function AboutPage() {
           <div className="pt-1">
             <Link
               href="/services"
-              className="inline-block rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-2 text-xs font-bold text-[#FFE7A3] shadow transition hover:opacity-95 sm:text-sm"
+              className="inline-block rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-2 text-xs font-bold text-white shadow transition hover:opacity-95 sm:text-sm"
             >
-              {isEn ? "Explore All Puja Rituals →" : "सभी पूजा अनुष्ठान देखें →"}
+              <span className="text-white">
+                {isEn ? "Explore All Puja Rituals →" : "सभी पूजा अनुष्ठान देखें →"}
+              </span>
             </Link>
           </div>
         </div>

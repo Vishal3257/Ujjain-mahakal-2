@@ -94,11 +94,11 @@ export default function GalleryPage() {
             onClick={() => setFilter(btn.id as "all" | "photos" | "videos")}
             className={`max-w-full rounded-md px-3.5 py-1.5 text-xs font-bold shadow-sm transition sm:px-4 sm:text-sm ${
               filter === btn.id
-                ? "bg-[#7A0C0C] text-amber-200"
+                ? "bg-[#7A0C0C] text-white"
                 : "border border-amber-400 bg-white text-[#5A0707] hover:bg-amber-50"
             }`}
           >
-            {btn.label}
+            <span>{btn.label}</span>
           </button>
         ))}
 
@@ -109,7 +109,7 @@ export default function GalleryPage() {
           className="inline-flex max-w-full items-center gap-1.5 rounded-md bg-red-700 px-3.5 py-1.5 text-xs font-bold text-white shadow hover:bg-red-600 sm:text-sm"
         >
           <YoutubeIcon />
-          <span>YouTube</span>
+          <span className="text-white">YouTube</span>
         </a>
 
         <a
@@ -119,16 +119,15 @@ export default function GalleryPage() {
           className="inline-flex max-w-full items-center gap-1.5 rounded-md bg-pink-700 px-3.5 py-1.5 text-xs font-bold text-white shadow hover:bg-pink-600 sm:text-sm"
         >
           <InstagramIcon />
-          <span>Instagram</span>
+          <span className="text-white">Instagram</span>
         </a>
       </div>
 
-      {/* Photos Grid */}
+      {/* Photos Grid with Uniform Frame + Full Photo Lightbox */}
       {(filter === "all" || filter === "photos") && (
         <section className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GALLERY_PHOTOS.map((photo) => {
             const title = isEn ? photo.enTitle : photo.hiTitle;
-            const isExtraPanditPhoto = photo.src.includes("gallery-extra-");
 
             return (
               <div
@@ -154,7 +153,7 @@ export default function GalleryPage() {
                 }}
                 className="group w-full max-w-full min-w-0 cursor-pointer overflow-hidden rounded-xl border border-amber-400 bg-white shadow-sm transition hover:border-[#7D1010] hover:shadow-md"
               >
-                <div className="relative h-60 w-full overflow-hidden bg-[#FFF6E5]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-amber-100">
                   <img
                     src={photo.src}
                     alt={photo.alt}
@@ -163,15 +162,11 @@ export default function GalleryPage() {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = "/images/hero-temple.jpg";
                     }}
-                    className={`block h-full w-full max-w-full transition duration-300 group-hover:scale-[1.02] ${
-                      isExtraPanditPhoto
-                        ? "object-contain p-1"
-                        : "object-cover object-center"
-                    }`}
+                    className="block h-full w-full max-w-full object-cover object-top transition duration-300 group-hover:scale-105"
                   />
-                  <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/70 px-2 py-1 text-[11px] font-bold text-amber-200">
+                  <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/75 px-2 py-1 text-[11px] font-bold text-white">
                     <Maximize2 className="h-3 w-3" />
-                    {isEn ? "Full View" : "पूरा देखें"}
+                    <span>{isEn ? "Full View" : "पूरा देखें"}</span>
                   </span>
                 </div>
                 <div className="break-words bg-gradient-to-r from-[#FFFDF7] to-[#FFF1CE] px-3 py-2 text-center text-xs font-extrabold text-[#5A0707] sm:text-sm">
@@ -183,7 +178,7 @@ export default function GalleryPage() {
         </section>
       )}
 
-      {/* Videos Grid — No Autoplay or Loop, Clean Fit */}
+      {/* Videos Grid */}
       {(filter === "all" || filter === "videos") && (
         <section className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GALLERY_VIDEOS.map((vid) => (
@@ -200,7 +195,7 @@ export default function GalleryPage() {
                   preload="metadata"
                   className="block h-full w-full max-w-full object-contain bg-black"
                 />
-                <span className="pointer-events-none absolute right-2 top-2 rounded bg-black/75 px-2 py-0.5 text-[11px] font-bold text-amber-200">
+                <span className="pointer-events-none absolute right-2 top-2 rounded bg-black/75 px-2 py-0.5 text-[11px] font-bold text-white">
                   {vid.duration}
                 </span>
               </div>
@@ -232,15 +227,15 @@ export default function GalleryPage() {
             onClick={(e) => e.stopPropagation()}
             className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-2 border-amber-400 bg-[#FFFBF2] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-amber-300 bg-[#5A0707] px-4 py-2.5 text-amber-100">
-              <span className="break-words text-xs font-bold sm:text-sm">
+            <div className="flex items-center justify-between border-b border-amber-300 bg-[#5A0707] px-4 py-2.5 text-white">
+              <span className="break-words text-xs font-bold text-white sm:text-sm">
                 {activePhoto.title}
               </span>
               <button
                 type="button"
                 onClick={() => setActivePhoto(null)}
                 aria-label="Close full photo"
-                className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-200 hover:bg-amber-500/35"
+                className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-white hover:bg-amber-500/35"
               >
                 <X className="h-4 w-4" />
                 <span>{isEn ? "Close" : "बंद करें"}</span>
