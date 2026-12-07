@@ -86,7 +86,7 @@ const PUJA_PARAGRAPH_GUIDES: Record<
   },
   "sadhna-havan-kaal-bhairav": {
     hiDetail:
-      "साधना हवन व काल भैरव हवन उज्जैन की आध्यात्मिक परंपरा में रक्षा, भय निवारण और संकटों से मुक्ति के लिए किया जाता है। कठिन परिस्थितियों, शत्रु/बाधा या मानसिक भय में काल भैरव आराधना प्रभावी मानी जाती है। इसका निवारण संकल्प, काल भैरव पूजन, मंत्र जप और हवन के माध्यम से किया जाता है।",
+      "साधना हवन व काल भैरव हवन उज्जैन की आध्यात्मिक परंपरा में रक्षा, भय निवारण और संकटों से मुक्ति के लिए किया जाता है। कठिन परिस्थितियों, शत्रु/बाधा या मानसिक भय में काल भैरव आराधना प्रभावी मानी जाती है। इसका निवारण संकल्प, काल भैरव पूजन, मंत्र जप और हवन के माध्यम से जाता है।",
     enDetail:
       "Sadhna & Kaal Bhairav Havan is performed in Ujjain's sacred tradition for protection, courage, and relief from severe obstacles. Nivaran is carried out through sankalp, Kaal Bhairav worship, mantra jaap, and havan.",
   },
@@ -223,7 +223,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Our Puja & Services Grid (Click opens Paragraph Details + Booking Option) */}
+      {/* 2. Our Puja & Services Grid (Click opens only that single puja detail modal first) */}
       <section className="min-w-0">
         <OmSectionHeading title={t.servicesHeading} />
 
@@ -260,7 +260,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Puja Paragraph Detail + Booking Modal */}
+      {/* Single Puja Paragraph Detail Modal -> Then Booking Option */}
       {selectedPuja && (
         <div
           onClick={() => setSelectedPuja(null)}
@@ -339,7 +339,7 @@ export default function HomePage() {
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#E2BE82] bg-gradient-to-b from-[#FFFBF2] to-[#F8E9CE] p-4 shadow-sm sm:p-6">
         <div className="grid min-w-0 items-center gap-5 md:grid-cols-12 md:gap-6">
           <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center md:col-span-7">
-            <div className="h-56 w-full shrink-0 overflow-hidden rounded-lg border border-[#D4A456] bg-[#FFF6E5] p-1.5 shadow-sm sm:h-52 sm:w-44">
+            <div className="flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#C88A2E] bg-[#FFF6E5] p-1 shadow-sm sm:h-44 sm:w-44">
               <img
                 src="/images/pandit-about.jpg"
                 alt={t.heroPanditName}
@@ -347,7 +347,7 @@ export default function HomePage() {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/images/hero-temple.jpg";
                 }}
-                className="block h-full w-full max-w-full rounded object-contain object-center"
+                className="h-full w-full rounded-full object-contain object-center"
               />
             </div>
 
