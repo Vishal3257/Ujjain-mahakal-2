@@ -315,7 +315,7 @@ export const TESTIMONIALS_LIST = [
     enPuja: "Mangal Bhat Puja",
     hiQuote: "“पंडित जी की पूजा से हमारे परिवार में शांति और सुख आया है।”",
     enQuote: "“Pandit Ji's puja brought peace and happiness to our family.”",
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+    avatar: "/images/avatar-1.jpg",
   },
   {
     id: "t2",
@@ -325,7 +325,7 @@ export const TESTIMONIALS_LIST = [
     enPuja: "Rudrabhishek Puja",
     hiQuote: "“बहुत ही श्रद्धा और समर्पण के साथ पूजा कराई जाती है।”",
     enQuote: "“Every ritual is conducted with deep devotion and sincerity.”",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+    avatar: "/images/avatar-2.jpg",
   },
   {
     id: "t3",
@@ -335,7 +335,7 @@ export const TESTIMONIALS_LIST = [
     enPuja: "Havan-Hom Yagya",
     hiQuote: "“उत्तम सेवा, सटीक विधि और अद्भुत अनुभव!”",
     enQuote: "“Excellent guidance, accurate Vedic vidhi, and divine experience!”",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+    avatar: "/images/avatar-3.jpg",
   },
   {
     id: "t4",
@@ -345,7 +345,7 @@ export const TESTIMONIALS_LIST = [
     enPuja: "Kaal Sarp Dosh Puja",
     hiQuote: "“काल सर्प दोष निवारण पूजा बहुत ही विधि-विधान से करवाई। मन को अद्भुत शांति मिली।”",
     enQuote: "“Kaal Sarp Dosh Puja was done with complete vidhi. Felt deep peace of mind.”",
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+    avatar: "/images/avatar-4.jpg",
   },
   {
     id: "t5",
@@ -355,7 +355,7 @@ export const TESTIMONIALS_LIST = [
     enPuja: "Mahamrityunjaya Jaap",
     hiQuote: "“रुद्राभिषेक और महामृत्युंजय जाप का अनुभव अद्भुत रहा। पंडित जी का व्यवहार बहुत सरल है।”",
     enQuote: "“Rudrabhishek and Mahamrityunjaya Jaap experience was wonderful and calm.”",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+    avatar: "/images/avatar-5.jpg",
   },
   {
     id: "t6",
@@ -365,6 +365,6 @@ export const TESTIMONIALS_LIST = [
     enPuja: "Vastu Shanti",
     hiQuote: "“वास्तु शांतिकरण पूजा के बाद घर में सकारात्मक ऊर्जा का अनुभव हो रहा है।”",
     enQuote: "“After Vastu Shanti puja, we feel positive energy across our home.”",
-    avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=200&q=80",
+    avatar: "/images/avatar-6.jpg",
   },
 ];

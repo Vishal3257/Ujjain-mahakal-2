@@ -22,6 +22,7 @@ const siteDescription =
   "उज्जैन में पंडित यश बैरागी जी द्वारा मंगल भात पूजा, काल सर्प दोष निवारण पूजा, वास्तु शांतिकरण, रुद्राभिषेक, हवन-होम यज्ञ और महामृत्युंजय जाप की प्रामाणिक वैदिक सेवाएं।";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ujjain-mahakal-2-five.vercel.app"),
   title: siteTitle,
   description: siteDescription,
   keywords: [
@@ -36,30 +37,33 @@ export const metadata: Metadata = {
     "काल सर्प दोष निवारण पूजा उज्जैन",
   ],
   icons: {
-    icon: "/images/logo.jpg",
-    shortcut: "/images/logo.jpg",
-    apple: "/images/logo.jpg",
+    icon: [
+      { url: "/images/logo.jpg", type: "image/jpeg" },
+    ],
+    shortcut: ["/images/logo.jpg"],
+    apple: [{ url: "/images/logo.jpg" }],
   },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
+    url: "https://ujjain-mahakal-2-five.vercel.app",
     type: "website",
     locale: "hi_IN",
     siteName: "Pandit Yash Bairagi Ji",
     images: [
       {
-        url: "/images/hero-temple.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Pandit Yash Bairagi Ji - Vedic Rituals & Puja Services in Ujjain",
+        url: "/images/logo.jpg",
+        width: 800,
+        height: 800,
+        alt: "Pandit Yash Bairagi Ji Logo",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: siteTitle,
     description: siteDescription,
-    images: ["/images/hero-temple.jpg"],
+    images: ["/images/logo.jpg"],
   },
 };
 
@@ -72,7 +76,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "Pandit Yash Bairagi Ji - Vedic Rituals & Puja Services",
-    image: "/images/logo.jpg",
+    image: "https://ujjain-mahakal-2-five.vercel.app/images/logo.jpg",
     telephone: "+91-7489913348",
     email: "shyambaba11104@gmail.com",
     address: {
