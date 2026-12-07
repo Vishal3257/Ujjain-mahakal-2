@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Play,
   Pause,
+  X,
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import {
@@ -19,7 +20,83 @@ import {
   GLIMPSES_STRIP,
   TESTIMONIALS_LIST,
   getWhatsAppUrl,
+  type PujaServiceItem,
 } from "@/data/siteData";
+
+const PUJA_PARAGRAPH_GUIDES: Record<
+  string,
+  {
+    hiDetail: string;
+    enDetail: string;
+  }
+> = {
+  "mangal-bhat-puja": {
+    hiDetail:
+      "मंगल भात पूजा ज्योतिष शास्त्र के अनुसार मंगल ग्रह के अशुभ या प्रतिकूल प्रभाव की शांति के लिए की जाती है। जब जन्मकुंडली में लग्न, चतुर्थ, सप्तम, अष्टम या द्वादश भाव में मंगल की स्थिति बनती है या विवाह, भूमि, कार्य व स्वभाव में बाधाएं आती हैं, तब इसका महत्व माना जाता है। इसका निवारण शुद्ध संकल्प, गणपति पूजन, मंगल देव व नवग्रह आवाहन, भात/अन्न अर्पण, वैदिक मंत्र जप और हवन के माध्यम से विधि-विधान पूर्वक कराया जाता है।",
+    enDetail:
+      "Mangal Bhat Puja is performed to pacify adverse effects of Mars (Mangal) in a birth chart. When Mangal is placed in key houses or associated with marriage, property, or life delays, devotees seek this ritual. Nivaran is carried out with sankalp, Ganpati puja, invoking Mangal and Navgrah, offering bhat/grains, Vedic mantras, and havan.",
+  },
+  "kaal-sarp-dosh-puja": {
+    hiDetail:
+      "काल सर्प दोष तब बनता है जब जन्मकुंडली के सभी सात ग्रह राहु और केतु के बीच आ जाते हैं। इसके प्रभाव से जीवन में अचानक रुकावटें, मानसिक तनाव, निर्णय में अस्थिरता या कार्य में देरी जैसी स्थितियां अनुभव हो सकती हैं। इसका निवारण जन्मतिथि, समय और स्थान के आधार पर कुंडली देखकर संकल्प, नाग देवता व काल सर्प शांति मंत्रों के पाठ, अभिषेक और वैदिक हवन के साथ कराया जाता है।",
+    enDetail:
+      "Kaal Sarp Dosh forms when all seven planets sit between Rahu and Ketu in a Kundli, often linked with sudden obstacles, mental stress, or delays. After checking birth details, nivaran is performed through sankalp, Nag Devata and Kaal Sarp shanti mantras, abhishek, and Vedic havan.",
+  },
+  "vastu-shanti": {
+    hiDetail:
+      "वास्तु शांतिकरण घर, मकान या प्रतिष्ठान में वास्तु दोष या नकारात्मक ऊर्जा को शांत कर सकारात्मकता और सुख-समृद्धि लाने के लिए किया जाता है। नए भवन में प्रवेश, दिशा/प्रवेश द्वार की अड़चन या घर में अशांति महसूस होने पर वास्तु शांति कराई जाती है। इसका निवारण वास्तु पुरुष, नवग्रह व कलश पूजन, वैदिक मंत्रोच्चार और हवन-आहुति से किया जाता है।",
+    enDetail:
+      "Vastu Shanti is performed to balance energies and bring peace and prosperity to a home or workspace when facing Vastu imbalances or unrest. Nivaran includes Vastu Purush, kalash and Navgrah puja, Vedic chanting, and havan.",
+  },
+  "rudrabhishek": {
+    hiDetail:
+      "रुद्राभिषेक भगवान शिव के रुद्र स्वरूप की आराधना है, जो कष्ट निवारण, मानसिक शांति और मनोकामना पूर्ति के लिए अत्यंत शुभ मानी जाती है। ग्रह पीड़ा, स्वास्थ्य चिंता या पारिवारिक तनाव के समय भक्त श्रद्धापूर्वक रुद्राभिषेक करवाते हैं। इसका निवारण शुद्ध जल, दूध, दही, घी, शहद, पंचामृत व रुद्राष्टाध्यायी या वैदिक शिव मंत्रों के अभिषेक और पूजन से होता है।",
+    enDetail:
+      "Rudrabhishek is sacred worship of Lord Shiva's Rudra form for peace of mind, relief from hardships, and blessings. Nivaran is performed with sacred offerings like milk, curd, ghee, honey, panchamrit, and Vedic Rudra chanting.",
+  },
+  "havan-hom-yagya": {
+    hiDetail:
+      "हवन-होम यज्ञ वैदिक परंपरा का प्रमुख अनुष्ठान है, जिसके माध्यम से वातावरण की शुद्धि, दोष शांति और घर-परिवार में मंगलमय ऊर्जा का संचार होता है। किसी विशेष पूजा की पूर्णाहुति या ग्रह-दोष निवारण के लिए हवन किया जाता है। इसका निवारण अग्नि स्थापना, देवताओं के आवाहन, शुद्ध घी व हवन सामग्री से मंत्रोच्चार पूर्वक आहुति देकर किया जाता है।",
+    enDetail:
+      "Havan-Hom Yagya is a core Vedic ritual for purifying surroundings, pacifying doshas, and inviting auspicious energy. Nivaran is done through fire invocation, Vedic mantras, and sacred offerings with ghee and havan samagri.",
+  },
+  "mahamrityunjaya-jaap": {
+    hiDetail:
+      "महामृत्युंजय जाप भगवान शिव को समर्पित महामंत्र का अनुष्ठान है, जो उत्तम स्वास्थ्य, दीर्घायु, भय मुक्ति और रक्षा के लिए किया जाता है। गंभीर रोग, दुर्घटना या मानसिक भय की स्थिति में इसका विशेष महत्व बताया गया है। इसका निवारण संकल्प, निर्धारित संख्या में महामृत्युंजय मंत्र जप और दशांश हवन के माध्यम से कराया जाता है।",
+    enDetail:
+      "Mahamrityunjaya Jaap is a dedicated mantra ritual to Lord Shiva for health, protection, and freedom from fear or hardship. Nivaran involves sankalp, disciplined mantra chanting, and havan.",
+  },
+  "pitra-dev-puja": {
+    hiDetail:
+      "पितृ देव पूजा पूर्वजों/पितरों की तृप्ति, शांति और आशीर्वाद प्राप्त करने के लिए की जाती है। कुंडली में पितृ दोष या परिवार में संतान, उन्नति व शांति संबंधी अड़चनों के समय पितृ पूजा की जाती है। इसका निवारण तर्पण, पिंड/अन्न अर्पण, पितृ गायत्री व वैदिक मंत्रों तथा हवन के साथ विधिपूर्वक किया जाता है।",
+    enDetail:
+      "Pitra Dev Puja honors ancestors for peace, blessings, and harmony in the family, especially when Pitra dosh or ancestral imbalances are indicated. Nivaran is performed with tarpana, sacred offerings, Vedic prayers, and havan.",
+  },
+  "navgrah-shanti": {
+    hiDetail:
+      "नवग्रह शांति पूजा नौ ग्रहों (सूर्य से केतु तक) के अशुभ या कमजोर प्रभाव को संतुलित कर जीवन में शुभता, करियर व सुख लाने के लिए की जाती है। दशा या गोचर में ग्रह पीड़ा होने पर इसका महत्व रहता है। इसका निवारण नवग्रह मंडल पूजन, प्रत्येक ग्रह के वैदिक मंत्र जप, दान-संकल्प और हवन से किया जाता है।",
+    enDetail:
+      "Navgrah Shanti balances the influence of the nine planets to support harmony, stability, and auspiciousness during challenging planetary periods. Nivaran includes Navgrah puja, mantra chanting, and havan.",
+  },
+  "agni-sanskar-anushthan": {
+    hiDetail:
+      "अग्नि संस्कार अनुष्ठान दिवंगत आत्मा की शांति और सद्गति के लिए शास्त्रसम्मत वैदिक अंतिम संस्कार व कर्मकांड की प्रक्रिया है। शोक की घड़ी में परिवार को सही विधि और मार्गदर्शन की आवश्यकता होती है। इसका निवारण वैदिक मंत्रों, शांति पाठ और पारंपरिक कर्मकांड नियमों के अनुसार किया जाता है।",
+    enDetail:
+      "Agni Sanskar Ritual represents traditional Vedic final rites and peace prayers for the departed soul. It is conducted with respectful Vedic guidance and proper ritual steps.",
+  },
+  "sadhna-havan-kaal-bhairav": {
+    hiDetail:
+      "साधना हवन व काल भैरव हवन उज्जैन की आध्यात्मिक परंपरा में रक्षा, भय निवारण और संकटों से मुक्ति के लिए किया जाता है। कठिन परिस्थितियों, शत्रु/बाधा या मानसिक भय में काल भैरव आराधना प्रभावी मानी जाती है। इसका निवारण संकल्प, काल भैरव पूजन, मंत्र जप और हवन के माध्यम से किया जाता है।",
+    enDetail:
+      "Sadhna & Kaal Bhairav Havan is performed in Ujjain's sacred tradition for protection, courage, and relief from severe obstacles. Nivaran is carried out through sankalp, Kaal Bhairav worship, mantra jaap, and havan.",
+  },
+  "sadhna-aghor-kumbh-vivah": {
+    hiDetail:
+      "साधना पूजा, अघोर साधना और कुम्भ विवाह विशेष शास्त्रीय व ज्योतिषीय परिस्थितियों में दोष निवारण और आध्यात्मिक संतुलन के लिए किए जाने वाले अनुष्ठान हैं। कुंडली के विशेष योग या गंभीर दोषों में योग्य मार्गदर्शन आवश्यक होता है। इसका निवारण शास्त्रानुसार संकल्प, पूजन और विधि-विधान के साथ संपन्न किया जाता है।",
+    enDetail:
+      "Sadhna, Aghor & Kumbh Vivah are specialized rituals undertaken for specific astrological doshas or spiritual remedies under proper guidance. Nivaran is performed according to traditional vidhi and sankalp.",
+  },
+};
 
 function OmSectionHeading({ title }: { title: string }) {
   return (
@@ -44,9 +121,13 @@ export default function HomePage() {
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
+  const [selectedPuja, setSelectedPuja] = useState<PujaServiceItem | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   const currentGlimpse = GLIMPSES_STRIP[activeSlide] || GLIMPSES_STRIP[0];
+  const selectedGuide = selectedPuja
+    ? PUJA_PARAGRAPH_GUIDES[selectedPuja.slug]
+    : null;
 
   const handlePrevSlide = () => {
     setActiveSlide((prev) =>
@@ -142,28 +223,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Our Puja & Services Grid */}
+      {/* 2. Our Puja & Services Grid (Click opens Paragraph Details + Booking Option) */}
       <section className="min-w-0">
         <OmSectionHeading title={t.servicesHeading} />
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-5">
           {featured.map((puja) => {
             const title = isEn ? puja.enTitle : puja.hiTitle;
-            const pujaWa = getWhatsAppUrl(
-              isEn
-                ? `Namaste Pandit Yash Bairagi Ji, I want to book ${puja.enTitle} in Ujjain.`
-                : `नमस्ते पंडित यश बैरागी जी, मुझे उज्जैन में ${puja.hiTitle} की बुकिंग के बारे में जानना है।`
-            );
 
             return (
-              <a
+              <button
                 key={puja.id}
-                href={pujaWa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block w-full max-w-full min-w-0 overflow-hidden rounded-lg border border-[#DEB672] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7D1010] hover:shadow-md"
+                type="button"
+                onClick={() => setSelectedPuja(puja)}
+                className="group flex w-full max-w-full min-w-0 flex-col overflow-hidden rounded-lg border border-[#DEB672] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7D1010] hover:shadow-md"
               >
-                <div className="h-28 w-full overflow-hidden border-b border-[#E5C285] bg-[#FFF6E5] p-1 sm:h-32">
+                <div className="h-32 w-full overflow-hidden border-b border-[#E5C285] bg-[#FFF6E5] p-1.5 sm:h-36">
                   <img
                     src={puja.image}
                     alt={title}
@@ -174,16 +249,91 @@ export default function HomePage() {
                     className="block h-full w-full max-w-full rounded object-contain object-center transition duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="flex min-h-[54px] items-center justify-center px-2 py-2 text-center">
+                <div className="flex min-h-[54px] w-full items-center justify-center px-2 py-2 text-center">
                   <span className="break-words text-xs font-extrabold leading-tight text-[#5A0707] sm:text-[13px]">
                     {title}
                   </span>
                 </div>
-              </a>
+              </button>
             );
           })}
         </div>
       </section>
+
+      {/* Puja Paragraph Detail + Booking Modal */}
+      {selectedPuja && (
+        <div
+          onClick={() => setSelectedPuja(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-5"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl overflow-hidden rounded-2xl border-2 border-amber-400 bg-[#FFFBF2] shadow-2xl"
+          >
+            <div className="flex items-center justify-between bg-[#5A0707] px-4 py-3 text-amber-100">
+              <h3 className="text-sm font-extrabold sm:text-base">
+                {isEn ? selectedPuja.enTitle : selectedPuja.hiTitle}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setSelectedPuja(null)}
+                aria-label="Close puja details"
+                className="rounded-md bg-amber-500/20 p-1 text-amber-200 hover:bg-amber-500/35"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-4 p-4 text-xs leading-relaxed text-[#3D2B1F] sm:p-5 sm:text-sm">
+              <div className="h-44 w-full overflow-hidden rounded-xl border border-[#E5C285] bg-[#FFF6E5] p-2">
+                <img
+                  src={selectedPuja.image}
+                  alt={isEn ? selectedPuja.enTitle : selectedPuja.hiTitle}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/images/hero-temple.jpg";
+                  }}
+                  className="h-full w-full rounded object-contain object-center"
+                />
+              </div>
+
+              <p className="rounded-xl border border-[#E5C285] bg-[#FFF8EA] p-3.5 leading-relaxed text-[#2F1A12]">
+                {selectedGuide
+                  ? isEn
+                    ? selectedGuide.enDetail
+                    : selectedGuide.hiDetail
+                  : isEn
+                    ? `${selectedPuja.enDesc}. Performed in Ujjain with sacred Vedic vidhi, sankalp, and blessings.`
+                    : `${selectedPuja.hiDesc}। उज्जैन में शुद्ध संकल्प, वैदिक मंत्रोच्चार और पारंपरिक विधि के साथ यह अनुष्ठान संपन्न कराया जाता है।`}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPuja(null)}
+                  className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50"
+                >
+                  {isEn ? "Close" : "बंद करें"}
+                </button>
+
+                <a
+                  href={getWhatsAppUrl(
+                    isEn
+                      ? `Namaste Pandit Yash Bairagi Ji, I read the details and want to book ${selectedPuja.enTitle} in Ujjain.`
+                      : `नमस्ते पंडित यश बैरागी जी, मैंने ${selectedPuja.hiTitle} की जानकारी पढ़ ली है और उज्जैन में बुकिंग करना चाहता/चाहती हूँ।`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-5 py-2 text-xs font-extrabold text-white shadow transition hover:opacity-95 sm:text-sm"
+                >
+                  <MessageCircle className="h-4 w-4 text-emerald-300" />
+                  <span>{isEn ? "Proceed to Booking" : "बुकिंग के लिए आगे बढ़ें"}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 3. About Pandit + Why Choose Us Split */}
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#E2BE82] bg-gradient-to-b from-[#FFFBF2] to-[#F8E9CE] p-4 shadow-sm sm:p-6">
