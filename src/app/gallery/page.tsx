@@ -154,7 +154,7 @@ export default function GalleryPage() {
                 }}
                 className="group w-full max-w-full min-w-0 cursor-pointer overflow-hidden rounded-xl border border-amber-400 bg-white shadow-sm transition hover:border-[#7D1010] hover:shadow-md"
               >
-                <div className="relative h-56 w-full overflow-hidden bg-amber-100">
+                <div className="relative h-60 w-full overflow-hidden bg-[#FFF6E5]">
                   <img
                     src={photo.src}
                     alt={photo.alt}
@@ -163,10 +163,10 @@ export default function GalleryPage() {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = "/images/hero-temple.jpg";
                     }}
-                    className={`block h-full w-full max-w-full object-cover transition duration-300 group-hover:scale-[1.02] ${
+                    className={`block h-full w-full max-w-full transition duration-300 group-hover:scale-[1.02] ${
                       isExtraPanditPhoto
-                        ? "object-[50%_20%]"
-                        : "object-center"
+                        ? "object-contain p-1"
+                        : "object-cover object-center"
                     }`}
                   />
                   <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/70 px-2 py-1 text-[11px] font-bold text-amber-200">
