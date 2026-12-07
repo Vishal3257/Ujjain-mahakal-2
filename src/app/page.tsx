@@ -163,7 +163,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="group block w-full max-w-full min-w-0 overflow-hidden rounded-lg border border-[#DEB672] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7D1010] hover:shadow-md"
               >
-                <div className="h-24 w-full overflow-hidden border-b border-[#E5C285] bg-amber-100 sm:h-28">
+                <div className="h-28 w-full overflow-hidden border-b border-[#E5C285] bg-[#FFF6E5] p-1 sm:h-32">
                   <img
                     src={puja.image}
                     alt={title}
@@ -171,7 +171,7 @@ export default function HomePage() {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = "/images/hero-temple.jpg";
                     }}
-                    className="block h-full w-full max-w-full object-cover transition duration-500 ease-out group-hover:scale-105"
+                    className="block h-full w-full max-w-full rounded object-contain object-center transition duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="flex min-h-[54px] items-center justify-center px-2 py-2 text-center">
@@ -248,7 +248,7 @@ export default function HomePage() {
           className="relative w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#D4A456] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] p-3 shadow-sm sm:p-4"
         >
           <div className="grid items-center gap-4 md:grid-cols-12">
-            <div className="relative h-48 w-full overflow-hidden rounded-lg border border-[#DFB978] bg-amber-100 sm:h-60 md:col-span-7">
+            <div className="relative h-48 w-full overflow-hidden rounded-lg border border-[#DFB978] bg-[#FFF6E5] p-1 sm:h-60 md:col-span-7">
               <img
                 key={currentGlimpse.id}
                 src={currentGlimpse.src}
@@ -257,7 +257,7 @@ export default function HomePage() {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/images/hero-temple.jpg";
                 }}
-                className="block h-full w-full object-cover transition-all duration-500 ease-out"
+                className="block h-full w-full rounded object-contain object-center transition-all duration-500 ease-out"
               />
 
               <button
@@ -354,7 +354,7 @@ export default function HomePage() {
                   : "border-[#D9B16E] opacity-90 hover:opacity-100"
               }`}
             >
-              <div className="h-24 w-full overflow-hidden bg-amber-100 sm:h-28">
+              <div className="h-24 w-full overflow-hidden bg-[#FFF6E5] p-1 sm:h-28">
                 <img
                   src={item.src}
                   alt={isEn ? item.en : item.hi}
@@ -362,7 +362,7 @@ export default function HomePage() {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = "/images/hero-temple.jpg";
                   }}
-                  className="block h-full w-full max-w-full object-cover"
+                  className="block h-full w-full max-w-full rounded object-contain object-center"
                 />
               </div>
             </button>
