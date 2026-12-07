@@ -71,6 +71,8 @@ export default function ContactPage() {
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [cityState, setCityState] = useState("");
+  const [gotra, setGotra] = useState("");
   const [email, setEmail] = useState("");
   const [puja, setPuja] = useState(PUJA_SERVICES[0].hiTitle);
   const [date, setDate] = useState("");
@@ -80,8 +82,8 @@ export default function ContactPage() {
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const text = isEn
-      ? `Namaste Pandit Yash Bairagi Ji,\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nPuja: ${puja}\nDate: ${date}\nDetails: ${message}`
-      : `नमस्ते पंडित यश बैरागी जी,\nनाम: ${name}\nमोबाइल: ${phone}\nईमेल: ${email}\nपूजा: ${puja}\nतिथि: ${date}\nविवरण: ${message}`;
+      ? `Namaste Pandit Yash Bairagi Ji,\nName: ${name}\nPhone: ${phone}\nCity & State: ${cityState || "Not specified"}\nGotra: ${gotra || "Not specified"}\nEmail: ${email || "Not specified"}\nPuja: ${puja}\nDate: ${date}\nDetails: ${message}`
+      : `नमस्ते पंडित यश बैरागी जी,\nनाम: ${name}\nमोबाइल: ${phone}\nशहर एवं राज्य: ${cityState || "उल्लेख नहीं"}\nगोत्र: ${gotra || "उल्लेख नहीं"}\nईमेल: ${email || "उल्लेख नहीं"}\nपूजा: ${puja}\nतिथि: ${date}\nविवरण: ${message}`;
     window.open(getWhatsAppUrl(text), "_blank", "noopener,noreferrer");
   };
 
@@ -245,6 +247,20 @@ export default function ContactPage() {
               placeholder={t.phonePh}
               className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
             />
+
+            <div>
+              <label className="mb-1 block text-[11px] font-bold text-[#5A0707]">
+                {isEn ? "Your City & State (City, State)" : "आपका शहर एवं राज्य (City, State)"}
+              </label>
+              <input
+                type="text"
+                value={cityState}
+                onChange={(e) => setCityState(e.target.value)}
+                placeholder={isEn ? "e.g. Indore, Madhya Pradesh" : "उदा. इंदौर, मध्य प्रदेश"}
+                className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+              />
+            </div>
+
             <input
               type="email"
               value={email}
@@ -268,6 +284,19 @@ export default function ContactPage() {
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-[11px] font-bold text-[#5A0707]">
+                {isEn ? "Gotra (If Known)" : "गोत्र (यदि ज्ञात हो)"}
+              </label>
+              <input
+                type="text"
+                value={gotra}
+                onChange={(e) => setGotra(e.target.value)}
+                placeholder={isEn ? "e.g. Bhardwaj, Kashyap" : "उदा. भारद्वाज, कश्यप"}
+                className="w-full max-w-full rounded-lg border border-[#D9B16E] bg-white px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#7A0C0C] sm:text-sm"
+              />
             </div>
 
             <div>

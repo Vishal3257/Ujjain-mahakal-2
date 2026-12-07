@@ -12,6 +12,8 @@ import {
   Play,
   Pause,
   X,
+  Maximize2,
+  BookOpen,
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import {
@@ -86,7 +88,7 @@ const PUJA_PARAGRAPH_GUIDES: Record<
   },
   "sadhna-havan-kaal-bhairav": {
     hiDetail:
-      "साधना हवन व काल भैरव हवन उज्जैन की आध्यात्मिक परंपरा में रक्षा, भय निवारण और संकटों से मुक्ति के लिए किया जाता है। कठिन परिस्थितियों, शत्रु/बाधा या मानसिक भय में काल भैरव आराधना प्रभावी मानी जाती है। इसका निवारण संकल्प, काल भैरव पूजन, मंत्र जप और हवन के माध्यम से जाता है।",
+      "साधना हवन व काल भैरव हवन उज्जैन की आध्यात्मिक परंपरा में रक्षा, भय निवारण और संकटों से मुक्ति के लिए किया जाता है। कठिन परिस्थितियों, शत्रु/बाधा या मानसिक भय में काल भैरव आराधना प्रभावी मानी जाती है। इसका निवारण संकल्प, काल भैरव पूजन, मंत्र जप और हवन के माध्यम से कराया जाता है।",
     enDetail:
       "Sadhna & Kaal Bhairav Havan is performed in Ujjain's sacred tradition for protection, courage, and relief from severe obstacles. Nivaran is carried out through sankalp, Kaal Bhairav worship, mantra jaap, and havan.",
   },
@@ -122,6 +124,10 @@ export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
   const [selectedPuja, setSelectedPuja] = useState<PujaServiceItem | null>(null);
+  const [fullViewPhoto, setFullViewPhoto] = useState<{
+    src: string;
+    title: string;
+  } | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   const currentGlimpse = GLIMPSES_STRIP[activeSlide] || GLIMPSES_STRIP[0];
@@ -223,7 +229,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Our Puja & Services Grid (Click opens only that single puja detail modal first) */}
+      {/* 2. Our Puja & Services Grid (Full-bleed cover photos + Single Puja Detail Modal) */}
       <section className="min-w-0">
         <OmSectionHeading title={t.servicesHeading} />
 
@@ -238,7 +244,7 @@ export default function HomePage() {
                 onClick={() => setSelectedPuja(puja)}
                 className="group flex w-full max-w-full min-w-0 flex-col overflow-hidden rounded-lg border border-[#DEB672] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7D1010] hover:shadow-md"
               >
-                <div className="h-32 w-full overflow-hidden border-b border-[#E5C285] bg-[#FFF6E5] p-1.5 sm:h-36">
+                <div className="relative h-28 w-full overflow-hidden border-b border-[#E5C285] bg-amber-100 sm:h-32">
                   <img
                     src={puja.image}
                     alt={title}
@@ -246,7 +252,7 @@ export default function HomePage() {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = "/images/hero-temple.jpg";
                     }}
-                    className="block h-full w-full max-w-full rounded object-contain object-center transition duration-300 group-hover:scale-[1.03]"
+                    className="block h-full w-full max-w-full object-cover object-top transition duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
                 <div className="flex min-h-[54px] w-full items-center justify-center px-2 py-2 text-center">
@@ -260,7 +266,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Single Puja Paragraph Detail Modal -> Then Booking Option */}
+      {/* Single Puja Paragraph Detail + Full View Photo + Booking Modal */}
       {selectedPuja && (
         <div
           onClick={() => setSelectedPuja(null)}
@@ -285,7 +291,15 @@ export default function HomePage() {
             </div>
 
             <div className="space-y-4 p-4 text-xs leading-relaxed text-[#3D2B1F] sm:p-5 sm:text-sm">
-              <div className="h-44 w-full overflow-hidden rounded-xl border border-[#E5C285] bg-[#FFF6E5] p-2">
+              <div
+                onClick={() =>
+                  setFullViewPhoto({
+                    src: selectedPuja.image,
+                    title: isEn ? selectedPuja.enTitle : selectedPuja.hiTitle,
+                  })
+                }
+                className="group relative h-48 w-full cursor-pointer overflow-hidden rounded-xl border border-[#E5C285] bg-amber-100"
+              >
                 <img
                   src={selectedPuja.image}
                   alt={isEn ? selectedPuja.enTitle : selectedPuja.hiTitle}
@@ -293,19 +307,29 @@ export default function HomePage() {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = "/images/hero-temple.jpg";
                   }}
-                  className="h-full w-full rounded object-contain object-center"
+                  className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
                 />
+                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/75 px-2.5 py-1 text-[11px] font-bold text-amber-200">
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  <span>{isEn ? "Full Photo" : "फुल फोटो देखें"}</span>
+                </span>
               </div>
 
-              <p className="rounded-xl border border-[#E5C285] bg-[#FFF8EA] p-3.5 leading-relaxed text-[#2F1A12]">
-                {selectedGuide
-                  ? isEn
-                    ? selectedGuide.enDetail
-                    : selectedGuide.hiDetail
-                  : isEn
-                    ? `${selectedPuja.enDesc}. Performed in Ujjain with sacred Vedic vidhi, sankalp, and blessings.`
-                    : `${selectedPuja.hiDesc}। उज्जैन में शुद्ध संकल्प, वैदिक मंत्रोच्चार और पारंपरिक विधि के साथ यह अनुष्ठान संपन्न कराया जाता है।`}
-              </p>
+              <div className="rounded-xl border border-[#E5C285] bg-[#FFF8EA] p-3.5 leading-relaxed text-[#2F1A12]">
+                <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[#7D1010] sm:text-sm">
+                  <BookOpen className="h-4 w-4 shrink-0" />
+                  <span>{isEn ? "Ritual & Nivaran Guide" : "अनुष्ठान एवं निवारण विवरण"}</span>
+                </div>
+                <p>
+                  {selectedGuide
+                    ? isEn
+                      ? selectedGuide.enDetail
+                      : selectedGuide.hiDetail
+                    : isEn
+                      ? `${selectedPuja.enDesc}. Performed in Ujjain with sacred Vedic vidhi, sankalp, and blessings.`
+                      : `${selectedPuja.hiDesc}। उज्जैन में शुद्ध संकल्प, वैदिक मंत्रोच्चार और पारंपरिक विधि के साथ यह अनुष्ठान संपन्न कराया जाता है।`}
+                </p>
+              </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <button
@@ -335,20 +359,38 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* 3. About Pandit + Why Choose Us Split */}
+      {/* 3. About Pandit (Centered with Rotating Om Ring) + Why Choose Us Split */}
       <section className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#E2BE82] bg-gradient-to-b from-[#FFFBF2] to-[#F8E9CE] p-4 shadow-sm sm:p-6">
-        <div className="grid min-w-0 items-center gap-5 md:grid-cols-12 md:gap-6">
-          <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center md:col-span-7">
-            <div className="flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#C88A2E] bg-[#FFF6E5] p-1 shadow-sm sm:h-44 sm:w-44">
-              <img
-                src="/images/pandit-about.jpg"
-                alt={t.heroPanditName}
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = "/images/hero-temple.jpg";
-                }}
-                className="h-full w-full rounded-full object-contain object-center"
+        <div className="grid min-w-0 items-center gap-6 md:grid-cols-12">
+          <div className="flex min-w-0 flex-col items-center gap-4 text-center sm:flex-row sm:text-left md:col-span-7">
+            {/* Centered Circular Photo with Rotating Golden Ring & Om Emblem */}
+            <div className="relative mx-auto flex h-44 w-44 shrink-0 items-center justify-center sm:mx-0 sm:h-48 sm:w-48">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 animate-spin rounded-full border-[3px] border-dashed border-[#D97706]"
+                style={{ animationDuration: "18s" }}
               />
+              <div
+                aria-hidden="true"
+                className="absolute inset-1.5 rounded-full border-2 border-[#C88A2E]/80 shadow-inner"
+              />
+              <div className="relative z-10 h-36 w-36 overflow-hidden rounded-full border-2 border-[#FFF6E5] bg-amber-100 shadow-md sm:h-40 sm:w-40">
+                <img
+                  src="/images/pandit-about.jpg"
+                  alt={t.heroPanditName}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/images/hero-temple.jpg";
+                  }}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1 z-20 flex h-8 w-8 animate-pulse items-center justify-center rounded-full border border-amber-300 bg-gradient-to-br from-[#8A1212] to-[#5C0808] text-sm font-extrabold text-[#FFE7A3] shadow"
+              >
+                ॐ
+              </span>
             </div>
 
             <div className="min-w-0 space-y-2.5">
@@ -388,7 +430,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Interactive Sacred Glimpses Slider + Strip */}
+      {/* 4. Interactive Sacred Glimpses Slider + Strip (Full-bleed + Click Full View) */}
       <section className="min-w-0 space-y-3">
         <OmSectionHeading title={t.glimpsesHeading} />
 
@@ -398,16 +440,22 @@ export default function HomePage() {
           className="relative w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-[#D4A456] bg-gradient-to-b from-[#FFFDF8] to-[#F7E5C1] p-3 shadow-sm sm:p-4"
         >
           <div className="grid items-center gap-4 md:grid-cols-12">
-            <div className="relative h-48 w-full overflow-hidden rounded-lg border border-[#DFB978] bg-[#FFF6E5] p-1 sm:h-60 md:col-span-7">
+            <div className="relative h-48 w-full overflow-hidden rounded-lg border border-[#DFB978] bg-amber-100 sm:h-60 md:col-span-7">
               <img
                 key={currentGlimpse.id}
                 src={currentGlimpse.src}
                 alt={isEn ? currentGlimpse.en : currentGlimpse.hi}
+                onClick={() =>
+                  setFullViewPhoto({
+                    src: currentGlimpse.src,
+                    title: isEn ? currentGlimpse.en : currentGlimpse.hi,
+                  })
+                }
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/images/hero-temple.jpg";
                 }}
-                className="block h-full w-full rounded object-contain object-center transition-all duration-500 ease-out"
+                className="block h-full w-full cursor-pointer object-cover object-top transition-all duration-500 ease-out"
               />
 
               <button
@@ -464,11 +512,25 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1 md:justify-start">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFullViewPhoto({
+                      src: currentGlimpse.src,
+                      title: isEn ? currentGlimpse.en : currentGlimpse.hi,
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#8A1212] bg-white px-3.5 py-1.5 text-xs font-bold text-[#6E0B0B] shadow-sm transition hover:bg-amber-50"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  <span>{isEn ? "Full Photo" : "फुल फोटो"}</span>
+                </button>
+
                 <Link
                   href="/gallery"
                   className="inline-block rounded-md bg-gradient-to-b from-[#8A1212] to-[#5C0808] px-4 py-1.5 text-xs font-bold text-[#FFE7A3] shadow transition hover:opacity-95"
                 >
-                  {isEn ? "Open Full Gallery →" : "पूरी गैलरी देखें →"}
+                  {isEn ? "Full Gallery →" : "पूरी गैलरी →"}
                 </Link>
               </div>
 
@@ -504,7 +566,7 @@ export default function HomePage() {
                   : "border-[#D9B16E] opacity-90 hover:opacity-100"
               }`}
             >
-              <div className="h-24 w-full overflow-hidden bg-[#FFF6E5] p-1 sm:h-28">
+              <div className="h-24 w-full overflow-hidden bg-amber-100 sm:h-28">
                 <img
                   src={item.src}
                   alt={isEn ? item.en : item.hi}
@@ -512,7 +574,7 @@ export default function HomePage() {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = "/images/hero-temple.jpg";
                   }}
-                  className="block h-full w-full max-w-full rounded object-contain object-center"
+                  className="block h-full w-full max-w-full object-cover object-top"
                 />
               </div>
             </button>
@@ -569,6 +631,44 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      {/* Full View Photo Modal (Click on any photo to view full size) */}
+      {fullViewPhoto && (
+        <div
+          onClick={() => setFullViewPhoto(null)}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-3 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-2 border-amber-400 bg-[#FFFBF2] shadow-2xl"
+          >
+            <div className="flex items-center justify-between bg-[#5A0707] px-4 py-2.5 text-amber-100">
+              <span className="break-words text-xs font-bold sm:text-sm">
+                {fullViewPhoto.title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setFullViewPhoto(null)}
+                className="inline-flex items-center gap-1 rounded-md bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-200 hover:bg-amber-500/35"
+              >
+                <X className="h-4 w-4" />
+                <span>{isEn ? "Close" : "बंद करें"}</span>
+              </button>
+            </div>
+            <div className="flex flex-1 items-center justify-center overflow-auto bg-stone-950 p-2 sm:p-4">
+              <img
+                src={fullViewPhoto.src}
+                alt={fullViewPhoto.title}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/images/hero-temple.jpg";
+                }}
+                className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
